@@ -69,7 +69,9 @@ for `discord-api-docs`.
 
 `OPENCODE_API_KEY` (for the self-hosted `qwen-local/qwen4-35b-a3b` provider in
 `opencode.json`) is the only repository secret this automation needs. The
-model jobs receive it alone; GitHub tokens stay in the trusted jobs.
+model jobs receive it alone; GitHub tokens stay in the trusted jobs. Run
+`scripts/setup-opencode-secret.sh` from the repo root to add it: the wizard
+verifies the key against the endpoint before setting the secret.
 
 ## Known issue: root lint gate
 
