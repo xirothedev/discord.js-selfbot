@@ -18,6 +18,8 @@
     "fmt:packages": "turbo run fmt",
     "fmt:check:packages": "turbo run fmt:check",
     "test": "turbo run test",
+    "test:workflows": "bun test ./.github/tests/discord-api-watch.test.ts",
+    "api:watch": "bun tools/api-watch/src/cli.ts",
     "docs": "turbo run docs",
     "schema:generate": "bun run --cwd packages/discord-ts-selfbot schema:generate",
     "schema:check": "bun run --cwd packages/discord-ts-selfbot schema:check",

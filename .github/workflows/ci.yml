@@ -54,6 +54,9 @@ jobs:
               - 'oxlint.config.ts'
               - '.oxfmtrc.json'
               - 'scripts/**'
+              - 'tools/api-watch/**'
+              - '.github/discord-api-watch/**'
+              - 'opencode.json'
             docs:
               - 'apps/docs/**'
               - 'packages/discord-ts-selfbot/**'
