@@ -233,7 +233,7 @@ pause "Đã thấy trang secrets và sẵn sàng nhập key mới?"
 
 # ── Stage 2: capture the key ──────────────────────────────────────────────
 stage "Nhập OPENCODE_API_KEY"
-say "Key này xác thực với endpoint qwen-api.xirothedev.io.vn (model qwen4-35b-a3b)."
+say "Key này xác thực với endpoint qwen-api.xirothedev.io.vn (model DeepSeek-V4.1-Flash-1017)."
 step "Lấy key từ nơi bạn đã cấp cho endpoint (password manager, hoặc bản gốc đã dùng cho VibeHost)."
 step "Giá trị secret cũ trên GitHub không đọc lại được — nếu mất bản gốc thì cấp key mới ở endpoint."
 step "Key được nhập ẩn và không in ra màn hình ở bất kỳ bước nào."
@@ -258,10 +258,10 @@ for attempt in 1 2 3; do
     "${ENDPOINT}/models" 2>/dev/null || true)
   if [[ "$code" == "200" ]]; then
     verified=1
-    if grep -q 'qwen4-35b-a3b' "$body_file"; then
-      say "✓ Endpoint chấp nhận key và có model qwen4-35b-a3b."
+    if grep -q 'DeepSeek-V4.1-Flash-1017' "$body_file"; then
+      say "✓ Endpoint chấp nhận key và có model DeepSeek-V4.1-Flash-1017."
     else
-      warn "Endpoint chấp nhận key nhưng danh sách models không thấy qwen4-35b-a3b — đối chiếu lại opencode.json."
+      warn "Endpoint chấp nhận key nhưng danh sách models không thấy DeepSeek-V4.1-Flash-1017 — đối chiếu lại opencode.json."
     fi
     rm -f "$body_file"
     break

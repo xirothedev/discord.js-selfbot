@@ -51,7 +51,7 @@ jobs:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         with:
           runtime: v2
-          model: qwen-local/qwen4-35b-a3b
+          model: deepseek-local/DeepSeek-V4.1-Flash-1017
           agent: api-scan
           use-github-token: true
           use-bundled-toolkit: false

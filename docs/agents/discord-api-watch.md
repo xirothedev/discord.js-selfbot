@@ -67,7 +67,7 @@ for `discord-api-docs`.
 
 ## Secrets and model
 
-`OPENCODE_API_KEY` (for the self-hosted `qwen-local/qwen4-35b-a3b` provider in
+`OPENCODE_API_KEY` (for the self-hosted `deepseek-local/DeepSeek-V4.1-Flash-1017` provider in
 `opencode.json`) is the only repository secret this automation needs. The
 model jobs receive it alone; GitHub tokens stay in the trusted jobs. Run
 `scripts/setup-opencode-secret.sh` from the repo root to add it: the wizard

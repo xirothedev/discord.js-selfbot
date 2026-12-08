@@ -7,7 +7,7 @@ workflow (which would need a long-lived PAT because `GITHUB_TOKEN` events do
 not trigger workflows), checkpoints committed to `main` after successful
 publication instead of Actions cache, per-issue PRs (at most 10 automatic per
 scan) instead of one weekly PR, and reuse of the self-hosted
-`qwen-local` model from VibeHost instead of a cloud model. Each choice trades
+`deepseek-local` model (DeepSeek V4.1 Flash) served by the local guard instead of a cloud model. Each choice trades
 simplicity or model strength for scoped credentials, replay safety, and
 independent reviewability; reversing any of them is a workflow redesign, not
 a configuration tweak.

@@ -10,17 +10,17 @@
     }
   },
   "providers": {
-    "qwen-local": {
-      "name": "Qwen Local",
+    "deepseek-local": {
+      "name": "DeepSeek Local",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://qwen-api.xirothedev.io.vn/v1",
         "apiKey": "{env:OPENCODE_API_KEY}"
       },
       "models": {
-        "qwen4-35b-a3b": {
-          "modelID": "qwen4-35b-a3b",
-          "limit": { "context": 262144, "output": 16384 },
+        "DeepSeek-V4.1-Flash-1017": {
+          "modelID": "DeepSeek-V4.1-Flash-1017",
+          "limit": { "context": 32768, "output": 8192 },
           "capabilities": {
             "tools": true,
             "input": ["text"],
