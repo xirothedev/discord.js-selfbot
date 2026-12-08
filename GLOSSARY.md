@@ -98,6 +98,12 @@ A `CallState` created from `CALL_CREATE`, `CALL_UPDATE`, or `CALL_DELETE`. It de
 
 A `Recorder` created by `VoiceReceiver#createVideoStream`. It writes incoming RTP media through ffmpeg.
 
+## API change
+
+A change to Discord's **REST** API, **Gateway**, or user-account behavior that can affect this library.
+
+_Avoid_: parity change.
+
 ## Parity
 
 The comparison between this fork&apos;s public surface and `discord.js@14.28.1`. The historical audit is in `docs` and in the docs site under Project.
