@@ -6,23 +6,36 @@ Version-matched documentation for coding agents. Read this file first, then open
 
 - [AGENTS.md block](./AGENTS.md): Copy this block into the project AGENTS.md before coding.
 - [Introduction](./index.md): A Bun-first, TypeScript selfbot library with a discord.js v14-compatible API.
-- [Installation](./getting-started/installation.md): Install @discord-selfbot/core with Bun or Node and confirm the runtime version.
-- [Token safety](./getting-started/token-safety.md): Treat a user token as a password. Read this before you connect.
-- [First client](./getting-started/first-client.md): Connect with a user token, listen for events, and shut down cleanly.
-- [Coding agents](./getting-started/agents.md): Give coding agents the version-matched @discord-selfbot/core docs.
-- [Migrating from v13](./getting-started/migration-v13.md): Rename the package, update the runtime, and move to the v14 names.
+- [Quick start: gateway client](./quick-start/client.md): Install @discord-selfbot/core and run your first selfbot client.
+- [Quick start: REST-only](./quick-start/rest.md): Call the Discord HTTP API with a user token and no gateway connection.
+- [Quick start: webhook](./quick-start/webhook.md): Send a message through a webhook with no user account and no gateway.
+- [Coding agents](./agents.md): Give coding agents the version-matched @discord-selfbot/core docs.
+
+## Learn
+
+- [Guilds and permissions](./learn/guilds-and-permissions.md): Guilds, channels, members, roles, permission overwrites, and settings.
+- [Interactions](./learn/interactions.md): Slash commands, buttons, select menus, modals, autocomplete, and collectors.
+- [Messages](./learn/messages.md): Send, reply, edit, react, attach files, search, and manage message state.
+- [Presence and profile](./learn/presence-and-profile.md): Status, activities, custom status, profile edits, friend invites, and stubbed mutations.
+- [REST and rate limits](./learn/rest-and-rate-limits.md): The REST transport, request options, errors, retries, rate-limit buckets, and proxies.
+- [Running a selfbot](./learn/running-a-selfbot.md): Error boundaries, reconnects, graceful shutdown, destructive-action guards, and logging.
+- [Structures and caches](./learn/structures-and-caches.md): Structures, managers, caches, partials, and fetching.
+- [The client](./learn/the-client.md): The client object, the gateway session, events, ready, status, partials, and shutdown.
+- [Voice and calls](./learn/voice-and-calls.md): Voice connections, audio playback, receiving audio, DM calls, and message requests.
+- [What a selfbot is](./learn/what-is-a-selfbot.md): The user account, the user token, and the account risk behind every client.
 
 ## Guides
 
 - [Account and profile](./guides/account-profile.md): Change presence, edit the profile, and manage friend invites.
 - [Calls](./guides/calls.md): Ring a DM or group call, follow CallState events, and handle message requests.
-- [Client and events](./guides/client-events.md): Configure the client, listen for gateway events, and read the connection state.
-- [Errors](./guides/errors.md): Tell 401s from 500s. Retry only what is retryable.
+- [Client and events](./guides/client-events.md): Configure the client, handle gateway events, and shut down cleanly.
+- [Errors](./guides/errors.md): Tell 401s from 500s and retry only what is retryable.
 - [Guilds](./guides/guilds.md): Fetch members, search, edit settings, and read guild metadata.
 - [Interactions](./guides/interactions.md): Register slash commands, handle components and modals, and collect responses.
 - [Messages](./guides/messages.md): Send, edit, react, search, and manage message state.
+- [Migrating from v13](./guides/migration-v13.md): Rename the package, update the runtime, and move to the v14 names.
 - [Proxies](./guides/proxies.md): Route REST traffic through HTTP or SOCKS5 proxies on Bun and Node.
-- [Rate limits](./guides/rate-limits.md): Bounded 429 retries and exact backoff fields.
+- [Rate limits](./guides/rate-limits.md): Tune 429 retries, read the exact backoff, and reject instead of waiting.
 - [Recording](./guides/recording.md): Record audio and video through ffmpeg without leaking processes.
 - [REST-only use](./guides/rest-only.md): Call the HTTP API with a user token and no gateway connection.
 - [Voice](./guides/voice.md): Join a voice channel, play media, and clean up the connection.

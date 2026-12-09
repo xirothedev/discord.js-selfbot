@@ -3,11 +3,16 @@ title: REST-only use
 description: Call the HTTP API with a user token and no gateway connection.
 ---
 
-Use this page when you only call the HTTP API and never open the gateway.
-`login()` always opens a gateway connection. For REST-only work, set the
-user token directly and skip `login()`.
+You get a client that makes HTTP requests without ever opening the gateway.
 
-## Create a REST client
+## What it assumes
+
+- [REST and rate limits](/docs/learn/rest-and-rate-limits): the transport, request options, and error classes.
+- [Quick start: REST-only](/docs/quick-start/rest) if you just want the shortest working script.
+
+## Steps
+
+### 1. Create the client
 
 ```ts
 import { createRestClient } from '@discord-selfbot/core';
@@ -20,11 +25,9 @@ console.log(me.id);
 client.destroy();
 ```
 
-`createRestClient()` sets `client.token` after it strips a `Bot ` or
-`Bearer ` prefix. It never connects the gateway. Treat the token as a
-password. Read [Token safety](/docs/getting-started/token-safety) first.
+[createRestClient](/docs/api/client/create-rest-client) sets `client.token` after stripping a `Bot ` or `Bearer ` prefix. It never connects the gateway. `login()` always does, so skip it.
 
-Direct assignment works the same way:
+Direct assignment works too:
 
 ```ts
 import { Client } from '@discord-selfbot/core';
@@ -33,51 +36,30 @@ const client = new Client();
 client.token = process.env.DISCORD_TOKEN ?? '';
 ```
 
-## Typed requests
-
-`client.rest.request()` takes a method, a path, and a `RequestOptions`
-object. It returns a typed promise:
+### 2. Make typed requests
 
 ```ts
 const guilds = await client.rest.request<{ id: string }[]>('get', '/users/@me/guilds');
 ```
 
-`RequestOptions` fields:
+`client.rest.request()` takes a method, a path, and [RequestOptions](/docs/api/rest/request-options). The typed router (`client.api.users('@me').get<T>()`) calls the same method. Prefer the router for Discord routes and `request()` for raw paths.
 
-| Field | Use |
-| --- | --- |
-| `route` | Rate-limit bucket. Derived from the path when empty. |
-| `version` | API version for this request. Falls back to `http.version`. |
-| `versioned` | Set `false` to skip the `/v9` prefix. |
-| `auth` | Set `false` to send no `Authorization` header. |
-| `query` | Query object. `null` and `undefined` values are dropped. |
-| `data` | JSON body. |
-| `files` | Attachments. Sent as multipart form data. |
-| `headers` | Extra headers. They replace the defaults per key. |
-| `reason` | Audit log reason. Sent as `X-Audit-Log-Reason`. |
-
-The typed router (`client.api.users('@me').get<T>()`) calls the same
-method. Prefer the router for Discord routes and `request()` for raw
-paths.
-
-## One API version per request
-
-The default is `http.version: 9`. One client can read both v9 and v10.
-Pass `version` per request:
+### 3. Mix API versions
 
 ```ts
 const profile = await client.api.users('@me').profile.get({ version: 9 });
 const voice = await client.rest.request('get', '/voice/regions', { version: 10 });
 ```
 
-## Shut down
+The default is v9. Pass `version` per request when an endpoint needs another one.
+
+### 4. Shut down
 
 ```ts
 client.destroy();
 ```
 
-`destroy()` closes the REST dispatcher, clears queued handlers, and stops
-the sweep timer. It does not log the account out.
+This closes the REST dispatcher, clears queued handlers, and stops the sweep timer. It does not log the account out.
 
 ## Next
 

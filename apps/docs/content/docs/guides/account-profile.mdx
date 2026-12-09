@@ -3,12 +3,20 @@ title: Account and profile
 description: Change presence, edit the profile, and manage friend invites.
 ---
 
-## Presence and status
+You get a script that sets presence, edits profile fields, manages friend invites, and reads connections and widgets.
+
+## What it assumes
+
+- [Presence and profile](/docs/learn/presence-and-profile): presence, activities, and which mutations are stubbed.
+
+## Steps
+
+### 1. Set presence
 
 ```ts
 import { CustomStatus, Events } from '@discord-selfbot/core';
 
-client.once(Events.CLIENT_READY, (readyClient) => {
+client.once(Events.CLIENT_READY, (readyClient: Client<true>) => {
   readyClient.user.setPresence({
     status: 'online',
     afk: false,
@@ -17,9 +25,9 @@ client.once(Events.CLIENT_READY, (readyClient) => {
 });
 ```
 
-`setStatus('idle' | 'dnd' | 'online' | 'invisible')` is a shortcut for a plain status. `setPresence` accepts a full presence object, including activities.
+`setStatus('idle' | 'dnd' | 'online' | 'invisible')` is the shortcut for a plain status.
 
-## Edit the profile
+### 2. Edit the profile
 
 ```ts
 await client.user.setAboutMe('Bun-first selfbot.');
@@ -31,27 +39,9 @@ client.user.setAccentColor('#5865F2');
 client.user.setHypeSquad('BRAVERY');
 ```
 
-The profile methods change the account, not a guild member. They require no bot permissions, but they do change how the account appears to everyone.
+These change the account for everyone who sees it, not just a guild member.
 
-## Samsung activity
-
-```ts
-await client.user.setSamsungActivity('com.samsung.android.game.gamehome', 'START');
-await client.user.setSamsungActivity('com.samsung.android.game.gamehome', 'STOP');
-```
-
-This sets the Samsung Game Launcher activity. It is a selfbot-only extension.
-
-## Burst credit
-
-```ts
-const credit = await client.user.fetchBurstCredit();
-console.log(credit);
-```
-
-The response shape is whatever Discord returns for the burst-credit endpoint. Treat it as an opaque object.
-
-## Friend invites
+### 3. Manage friend invites
 
 ```ts
 const invite = await client.user.createFriendInvite();
@@ -59,19 +49,13 @@ const all = await client.user.getAllFriendInvites();
 await client.user.revokeAllFriendInvites();
 ```
 
-- `createFriendInvite()` posts an empty body to `/users/@me/invites`.
-- `getAllFriendInvites()` returns a collection keyed by invite code.
-- `revokeAllFriendInvites()` deletes every friend invite.
-
-## Stop ringing
+### 4. Stop an outgoing ring
 
 ```ts
 await client.user.stopRinging(channel);
 ```
 
-Stops an outgoing call ring for a DM or group DM channel.
-
-## Connections
+### 5. Read connections
 
 ```ts
 const connections = await client.user.fetchConnections();
@@ -81,9 +65,9 @@ for (const connection of connections.values()) {
 }
 ```
 
-`fetchConnections()` returns a collection keyed by connection id. It removes the `access_token` field on purpose. Do not request or log that field.
+The `access_token` field is removed on purpose. Do not request or log it.
 
-## Application role connections
+### 6. Use an application role connection
 
 ```ts
 import { OAuth2RoleConnection } from '@discord-selfbot/core';
@@ -97,9 +81,9 @@ await roleConnection.update(applicationId, {
 });
 ```
 
-The helper takes an OAuth2 access token with the `role_connections.write` scope. The normal client token does not work. Keep the token in memory and never log it.
+This needs an OAuth2 token with the `role_connections.write` scope. The client token does not work. Keep the OAuth2 token in memory.
 
-## Profile badges and widgets
+### 7. Read badges and widgets
 
 ```ts
 const profile = await client.user.getProfile({ guildId: guild.id });
@@ -107,46 +91,19 @@ const profile = await client.user.getProfile({ guildId: guild.id });
 for (const badge of profile.badges ?? []) {
   console.log(badge.id, badge.description);
 }
-```
 
-`getProfile()` returns the raw profile payload, including `badges`, `guild_badges`, `widgets`, and `user_profile`. The shape is undocumented and can change. The method accepts a guild id or a `UserProfileOptions` object.
-
-## Profile widgets
-
-```ts
 await client.widgets.setProfileWidgets([
   { data: { type: 'favorite_games', games: [{ game_id: '123' }] } },
 ]);
 
 const suggested = await client.widgets.fetchSuggestedGames();
-const featured = await client.widgets.fetchFeaturedConfigs();
 ```
 
-`setProfileWidgets()` replaces the full list. It rejects duplicate widget types and ignores `updated_at`. An empty array clears the list.
+`setProfileWidgets()` replaces the full list, rejects duplicate widget types, and ignores `updated_at`. An empty array clears it.
 
-## User application identities
+### 8. Leave the stubs alone
 
-```ts
-const identities = await client.user.fetchApplicationIdentities({
-  withProfiles: true,
-});
-await client.user.setApplicationIdentityConfig(applicationId, externalUserId, {
-  connectionVisible: '1',
-});
-```
-
-These routes are undocumented. `connection_visible` is a string.
-
-## Risky mutations are stubbed
-
-These methods exist in the typings but reject without making a request:
-
-- `RelationshipManager#addFriend`
-- `RelationshipManager#deleteRelationship`
-- `RelationshipManager#sendFriendRequest`
-- `RelationshipManager#addBlocked`
-
-They are marked `@deprecated` and `@experimental`. Do not build automation around them until a separate safety review lands. See [Safety](/docs/project/safety).
+`RelationshipManager#addFriend`, `#deleteRelationship`, `#sendFriendRequest`, and `#addBlocked` reject without making a request. They are marked `@deprecated` and `@experimental`. See [Safety](/docs/project/safety).
 
 ## Next
 

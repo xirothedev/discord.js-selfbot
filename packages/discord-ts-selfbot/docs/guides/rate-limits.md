@@ -1,58 +1,53 @@
 # Rate limits
 
-The REST layer owns rate limits. One `RequestHandler` serves one route
-bucket. The route comes from `options.route` or is derived from the
-request path. A caller that omits `route` still lands in a path-derived
-bucket, never in one shared queue.
+You get a client that retries a bounded number of 429s, exposes the exact delay, and can throw instead of waiting on selected routes.
 
-## Bounded 429 retries
+## What it assumes
 
-A `429` waits out the delay and retries the same request. The retry
-count has a bound:
+- [REST and rate limits](../learn/rest-and-rate-limits.md#rate-limits): buckets and the retry model.
+
+## Steps
+
+### 1. Choose the retry bound
 
 ```ts
 const client = new Client({ maxRateLimitRetries: 2 });
 ```
 
-The default is `2`. When the bound is reached, the request throws
-`RateLimitError` instead of waiting again. Set `0` to throw on the
-first `429`.
+The default is `2`. When the bound is reached, the request throws [RateLimitError](../reference/rest/rate-limit-error.md) instead of waiting again. `0` throws on the first 429.
 
-## Read the exact delay
+### 2. Read the delay from the error
 
-`RateLimitError` carries the delay in milliseconds:
+```ts
+try {
+  await client.api.channels(id).messages.post({ data: { content: 'hello' } });
+} catch (error) {
+  if (error instanceof RateLimitError) {
+    console.log(error.retryAfter, error.scope, error.remaining);
+  }
+}
+```
 
-| Field | Meaning | Unit |
-| --- | --- | --- |
-| `timeout` | Time to wait before retry | ms |
-| `retryAfter` | Exact backoff for this hit | ms |
-| `remaining` | Requests left in the bucket, when known | count |
-| `reset` | Bucket reset time, when known | epoch ms |
-| `scope` | `'global'`, `'route'`, or `'sublimit'` | — |
-| `limit` | Bucket limit, when known | count |
+`retryAfter` equals the sublimit delay when the hit is a sublimit, otherwise `timeout`. All time fields are milliseconds. `restTimeOffset` (default `500`) is added to 429-derived timeouts as clock-skew cover. The full field table is in [Learn](../learn/rest-and-rate-limits.md#rate-limits).
 
-`retryAfter` equals the sublimit delay when the hit is a sublimit, else
-`timeout`. All time fields are milliseconds. `restTimeOffset` (default
-`500`) is added to 429-derived timeouts as clock skew cover.
-
-## Throw instead of waiting
+### 3. Reject instead of waiting
 
 ```ts
 const client = new Client({ rejectOnRateLimit: ['/channels'] });
 ```
 
-`rejectOnRateLimit` accepts route prefixes or a function. A match throws
-`RateLimitError` before waiting. The `RateLimit` event still fires for
-listeners.
+`rejectOnRateLimit` accepts route prefixes or a function. A match throws `RateLimitError` before waiting. The `RateLimit` event still fires.
 
-## Global limits
+### 4. Cap the global budget
 
-`restGlobalRateLimit: 0` (default) means no client-side global cap. Set
-a positive number to decrement a shared budget per request. Global
-waits are shared across handlers through `manager.globalDelay`.
+```ts
+const client = new Client({ restGlobalRateLimit: 50 });
+```
+
+`0` (the default) means no client-side global cap. A positive number decrements a shared budget per request. Global waits are shared through `manager.globalDelay`.
 
 ## Next
 
-- [REST-only use](rest-only.md)
-- [Proxies](proxies.md)
 - [Errors](errors.md)
+- [Proxies](proxies.md)
+- [API: RateLimitError](../reference/rest/rate-limit-error.md)

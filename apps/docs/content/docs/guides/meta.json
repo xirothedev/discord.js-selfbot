@@ -4,14 +4,15 @@
     "client-events",
     "messages",
     "interactions",
+    "guilds",
+    "account-profile",
     "voice",
     "calls",
     "recording",
-    "account-profile",
-    "guilds",
     "rest-only",
     "proxies",
     "rate-limits",
-    "errors"
+    "errors",
+    "migration-v13"
   ]
 }

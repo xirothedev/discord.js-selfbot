@@ -107,4 +107,4 @@ await client.login(token);
 ## Next
 
 - [Events and partials](events.md)
-- [First client](../getting-started/first-client.md)
+- [Quick start: gateway client](../quick-start/client.md)

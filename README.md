@@ -18,7 +18,7 @@
 - **Source:** TypeScript only. Bun runs the `.ts` source directly.
 - **Tests:** fake Discord HTTP and WebSocket server, no real token or network.
 - **Docs:** Fumadocs static site at <https://xirothedev.github.io/discord.js-selfbot/>.
-- **Coding agents:** version-matched Markdown in the package at `docs/llms.txt`; setup is at <https://xirothedev.github.io/discord.js-selfbot/docs/getting-started/agents>.
+- **Coding agents:** version-matched Markdown in the package at `docs/llms.txt`; setup is at <https://xirothedev.github.io/discord.js-selfbot/docs/agents>.
 
 ## Install
 
@@ -48,7 +48,7 @@ client.on(Events.MessageCreate, async (message) => {
 await client.login(process.env.DISCORD_TOKEN);
 ```
 
-Read [Token safety](https://xirothedev.github.io/discord.js-selfbot/docs/getting-started/token-safety) before you run a client with a real token.
+Read [Token safety](https://xirothedev.github.io/discord.js-selfbot/docs/learn/what-is-a-selfbot) before you run a client with a real token.
 
 ## Features
 
@@ -95,7 +95,7 @@ bun run docs:dev
 
 ## Documentation
 
-- [Getting started](https://xirothedev.github.io/discord.js-selfbot/docs/getting-started/installation)
+- [Getting started](https://xirothedev.github.io/discord.js-selfbot/docs/quick-start/client)
 - [Guides](https://xirothedev.github.io/discord.js-selfbot/docs/guides/client-events)
 - [API reference](https://xirothedev.github.io/discord.js-selfbot/docs/api)
 - [v14 parity](https://xirothedev.github.io/discord.js-selfbot/docs/project/v14-parity)

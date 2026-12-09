@@ -1,0 +1,15 @@
+{
+  "title": "Learn",
+  "pages": [
+    "what-is-a-selfbot",
+    "the-client",
+    "structures-and-caches",
+    "messages",
+    "guilds-and-permissions",
+    "interactions",
+    "presence-and-profile",
+    "voice-and-calls",
+    "rest-and-rate-limits",
+    "running-a-selfbot"
+  ]
+}

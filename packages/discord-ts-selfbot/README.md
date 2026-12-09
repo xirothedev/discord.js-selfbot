@@ -33,7 +33,7 @@ client.on(Events.MessageCreate, async message => {
 await client.login(process.env.DISCORD_TOKEN);
 ```
 
-Read [Token safety](https://xirothedev.github.io/discord.js-selfbot/docs/getting-started/token-safety) before you run a client with a real token.
+Read [Token safety](https://xirothedev.github.io/discord.js-selfbot/docs/learn/what-is-a-selfbot) before you run a client with a real token.
 
 ## For coding agents
 
@@ -56,7 +56,7 @@ The agent then reads `node_modules/@discord-selfbot/core/docs/llms.txt` before i
 ## Docs
 
 - [Documentation](https://xirothedev.github.io/discord.js-selfbot/)
-- [Agent docs index](https://xirothedev.github.io/discord.js-selfbot/docs/getting-started/agents)
+- [Agent docs index](https://xirothedev.github.io/discord.js-selfbot/docs/agents)
 
 ## License
 

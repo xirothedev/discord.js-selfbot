@@ -1,4 +1,13 @@
 {
   "title": "Documentation",
-  "pages": ["index", "getting-started", "guides", "api", "examples", "project"]
+  "pages": [
+    "index",
+    "quick-start",
+    "learn",
+    "guides",
+    "api",
+    "examples",
+    "agents",
+    "project"
+  ]
 }

@@ -13,7 +13,8 @@
     "**/out/**",
     "**/.turbo/**",
     "**/coverage/**",
-    "apps/docs/.source/**"
+    "apps/docs/.source/**",
+    "apps/docs/public/docs/**"
   ],
   "jsxSingleQuote": false,
   "printWidth": 80,

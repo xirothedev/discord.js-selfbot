@@ -114,7 +114,7 @@ The fake Discord HTTP and WebSocket server in `packages/test-harness`. It lets t
 
 ## Docs site
 
-The static Fumadocs application in `apps/docs`. It renders guides, examples, project pages, and the generated API reference.
+The static Fumadocs application in `apps/docs`. It renders quick starts, Learn, guides, examples, project pages, and the generated API reference.
 
 ## API reference
 
@@ -126,7 +126,7 @@ The checked-in `apps/docs/scripts/agent/api.json` file that holds the descriptio
 
 ## Agent docs
 
-The plain-Markdown documentation corpus that ships with the package, written for coding agents. It holds usage guides, recipes, an event catalog, and a generated reference for the runtime exports. Agents reach it through the project **AGENTS.md** block.
+The plain-Markdown documentation corpus that ships with the package, written for coding agents. It holds the quick starts, Learn pages, guides, examples, an event catalog, and a generated reference for the runtime exports. Agents reach it through the project **AGENTS.md** block.
 
 ## Raw data
 
@@ -177,3 +177,50 @@ report counts them.
 One execution of the codemod over a user project. It produces a report: files
 changed, per-rule counts, and migration markers left. Running the same upgrade run
 twice changes nothing the second time.
+## Quick start
+
+The shortest path from install to working code for one **mode**. It has the shape of a **guide** and teaches nothing.
+
+## Mode
+
+A distinct way to use the library: gateway client, REST-only, or webhook.
+
+## Learn
+
+The tutorial section of the **Docs site**. It teaches each **concept** in **learning-graph** order.
+
+## Learning graph
+
+**Concepts** as nodes, with an edge from A to B when B makes sense only after A. It has no cycles.
+
+## Concept
+
+An idea a reader must hold to use the library. Its **home** is a heading in **Learn**.
+
+## Home
+
+The one place a fact lives. Every other page that needs it links there.
+
+## Guide
+
+One task page in the **Docs site**, titled the way a developer searches for it. A guide explains no **concept**; it links to the concept's **home** in **Learn**.
+
+## Reference
+
+The API section of the **Docs site**, with one **entry** per public export.
+
+## Entry
+
+The **Reference** heading for one public export. Its anchor is the export's name.
+
+## Aside
+
+A collapsible block in **Learn** that holds depth a first-time reader can skip.
+
+## URL list
+
+The committed `apps/docs/urls.txt`: every published page and heading anchor.
+
+## Redirect
+
+A static page that sends an old URL to its new home. Redirects stay for good.
