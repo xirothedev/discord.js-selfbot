@@ -202,7 +202,7 @@ run_wizard() {
 
 TOTAL_STAGES=5
 REPO_SLUG="xirothedev/discord.js-selfbot"
-ENDPOINT="https://qwen-api.xirothedev.io.vn/v1"
+ENDPOINT="https://ai.resonance.io.vn/v1"
 
 cd "$(dirname "$0")/.." || exit 1
 
@@ -233,7 +233,7 @@ pause "Đã thấy trang secrets và sẵn sàng nhập key mới?"
 
 # ── Stage 2: capture the key ──────────────────────────────────────────────
 stage "Nhập OPENCODE_API_KEY"
-say "Key này xác thực với endpoint qwen-api.xirothedev.io.vn (model DeepSeek-V4.1-Flash-1017)."
+say "Key này xác thực với endpoint ai.resonance.io.vn (model DeepSeek-V4.1-Flash-1017)."
 step "Lấy key từ nơi bạn đã cấp cho endpoint (password manager, hoặc bản gốc đã dùng cho VibeHost)."
 step "Giá trị secret cũ trên GitHub không đọc lại được — nếu mất bản gốc thì cấp key mới ở endpoint."
 step "Key được nhập ẩn và không in ra màn hình ở bất kỳ bước nào."
