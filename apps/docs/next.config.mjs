@@ -12,9 +12,6 @@ const config = {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
   experimental: {
-    // Native Go route handlers (app/api/experiment/route.go). Always dynamic,
-    // so this app can no longer be statically exported.
-    goRoutes: true,
     optimizePackageImports: [
       'lucide-react',
       'fumadocs-ui',
@@ -27,6 +24,7 @@ const config = {
   images: {
     unoptimized: true,
   },
+  output: 'export',
   reactCompiler: true,
   reactStrictMode: true,
   trailingSlash: true,
