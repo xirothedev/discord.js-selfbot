@@ -79,6 +79,7 @@ update.mjs
 yarn.lock
 package-lock.json
 .turbo/
+.api-watch/
 
 # Docs site
 apps/docs/.source/
