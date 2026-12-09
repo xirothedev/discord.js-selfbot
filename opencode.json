@@ -14,7 +14,7 @@
       "name": "DeepSeek Local",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "https://qwen-api.xirothedev.io.vn/v1",
+        "baseURL": "https://ai.resonance.io.vn/v1",
         "apiKey": "{env:OPENCODE_API_KEY}"
       },
       "models": {
