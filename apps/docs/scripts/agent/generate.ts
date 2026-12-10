@@ -206,7 +206,9 @@ export function generateAgentDocs(options: { outputDir: string }): {
     })
   );
   files.set('README.md', renderReadme(version));
-  files.set('AGENTS.md', renderAgentsMd());
+  // `agents.md` (lowercase) not `AGENTS.md`: the two differ only by case,
+  // which collapses into one file on macOS. The shipped block stays AGENTS.md.
+  files.set('agents.md', renderAgentsMd());
 
   writeTree(options.outputDir, files);
   rmSync(tempDir, { force: true, recursive: true });
