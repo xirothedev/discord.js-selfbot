@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, rmSync, symlinkSync } from 'node:fs';
 import path from 'node:path';
 
@@ -23,9 +22,8 @@ export function repairSkillsLink(repo: string): 'ok' | 'symlink' | 'junction' {
   }
 
   if (process.platform === 'win32') {
-    execFileSync('cmd', ['/c', 'mklink', '/J', link, target], {
-      stdio: 'inherit',
-    });
+    // A junction needs no admin and no shell.
+    symlinkSync(target, link, 'junction');
     return 'junction';
   }
   symlinkSync(path.relative(path.dirname(link), target), link, 'dir');
