@@ -57,6 +57,10 @@ Skills are the action layer: shipped skills live in `packages/discord-ts-selfbot
 - `bun run bench` — Node API vs Bun API benchmarks; see `tools/bench/README.md`
 - `bun run codemod` — run the v13→v14 codemod CLI; see `docs/agents/upgrade-user-project.md`
 
+## Docs deployment
+
+`apps/docs` is a static export deployed to GitHub Pages by `.github/workflows/docs-deploy.yml` (it uploads `apps/docs/out`). GitHub Pages cannot run a Next.js server, so do not enable `experimental.goRoutes` or add `route.go`/`proxy.go` handlers under `apps/docs`: Next.js rejects them with `output: "export"` (`route.go` and `proxy.go` do not support `output: "export"`).
+
 ## Lint and format
 
 - One root `oxlint.config.ts` holds the Ultracite preset. It adds the Next.js and React presets for `apps/docs`.
