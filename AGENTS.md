@@ -14,6 +14,7 @@ Bun workspaces + Turborepo. **Bun-first development; the published library suppo
 │   ├── docs/                # Fumadocs documentation site (static Next.js)
 │   ├── examples-js/         # runnable JavaScript examples
 │   └── examples-ts/         # runnable TypeScript examples
+├── examples/               # ports of real v13 projects (workspace)
 ├── tools/
 │   └── parity/              # private differential harness vs discord.js@14.28.1
 ├── turbo.json
@@ -59,6 +60,12 @@ The corpus source is `apps/docs/scripts/agent/api.json` plus the Markdown under 
 - Fix findings in code. Do not add `oxlint-disable`, `eslint-disable`, `@ts-ignore`, or `@ts-expect-error` comments.
 - `packages/discord-ts-selfbot/typings/**` and the generated schema types are ignored. `bun run schema:check` and `bun run docs:agent:check` keep them current.
 - The only lint and format tools are `bun lint` and `bun fmt`. Do not add ESLint, Prettier, or per-app config files.
+
+## Documentation
+
+Docs follow the perfect-docs structure: quick starts per mode, Learn, Guides, and the generated API reference. A fact lives in one home; other pages link to it. Never edit the generated MDX under `apps/docs/content/docs/api` or the shipped corpus under `packages/discord-ts-selfbot/docs`.
+
+After a change that touches the public surface or the docs: `bun run docs:api`, `bun run docs:agent`, then `bun run docs`. Read `docs/agents/documentation.md` before moving pages or adding MDX components.
 
 ## Issue tracker
 

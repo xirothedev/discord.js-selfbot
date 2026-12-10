@@ -6,7 +6,8 @@
   "workspaces": [
     "packages/*",
     "apps/*",
-    "tools/*"
+    "tools/*",
+    "examples"
   ],
   "scripts": {
     "build": "turbo run build",

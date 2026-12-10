@@ -87,3 +87,6 @@ apps/docs/.next/
 apps/docs/out/
 apps/docs/content/docs/api/
 apps/docs/next-env.d.ts
+
+# Local example config
+examples/auto-react/config.json
