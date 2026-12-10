@@ -4,12 +4,18 @@ Version-matched documentation for coding agents. Read this file first, then open
 
 ## Start here
 
-- [AGENTS.md block](./AGENTS.md): Copy this block into the project AGENTS.md before coding.
+- [AGENTS.md block](./agents.md): Copy this block into the project AGENTS.md before coding.
 - [Introduction](./index.md): A Bun-first, TypeScript selfbot library with a discord.js v14-compatible API.
 - [Quick start: gateway client](./quick-start/client.md): Install @discord-selfbot/core and run your first selfbot client.
 - [Quick start: REST-only](./quick-start/rest.md): Call the Discord HTTP API with a user token and no gateway connection.
 - [Quick start: webhook](./quick-start/webhook.md): Send a message through a webhook with no user account and no gateway.
 - [Coding agents](./agents.md): Give coding agents the version-matched @discord-selfbot/core docs.
+
+## Skills
+
+- [init](../skills/init/SKILL.md): Set up @discord-selfbot/core in a project. Use when the user wants to install the library, create their first selfbot client, log in with a user token, or point coding agents at the bundled docs.
+- [migrate-v13](../skills/migrate-v13/SKILL.md): Move a project from discord.js-selfbot-v13 to @discord-selfbot/core with the codemod. Use only when the user asks to upgrade or migrate an existing selfbot project.
+- [troubleshoot](../skills/troubleshoot/SKILL.md): Diagnose @discord-selfbot/core failures. Use when a selfbot fails to log in, the gateway disconnects or never becomes ready, REST calls return 401/429/5xx, or a proxy does not work.
 
 ## Learn
 

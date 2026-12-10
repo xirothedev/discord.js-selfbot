@@ -1,0 +1,28 @@
+{
+  "name": "@discord-ts-selfbot/skills-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Generate and check agent skills and native adapters",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "package": "bun src/package-skills.ts",
+    "adapters": "bun src/adapters.ts",
+    "check:skills": "bun src/check.ts",
+    "links": "bun src/dev-links.ts",
+    "check": "bun check",
+    "lint": "bun lint",
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.0",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "bun": ">=1.4.4"
+  }
+}

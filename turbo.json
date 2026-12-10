@@ -33,6 +33,7 @@
         "tools/**",
         "typings/**",
         "docs/**",
+        "skills/**",
         "app/**",
         "components/**",
         "content/**",
@@ -43,7 +44,12 @@
         "package.json",
         "$TURBO_ROOT$/apps/docs/scripts/agent/**",
         "$TURBO_ROOT$/apps/docs/scripts/api/**",
-        "$TURBO_ROOT$/apps/docs/content/docs/**"
+        "$TURBO_ROOT$/apps/docs/content/docs/**",
+        "$TURBO_ROOT$/skills/**",
+        "$TURBO_ROOT$/tools/skills/**",
+        "$TURBO_ROOT$/.agents/**",
+        "$TURBO_ROOT$/.claude-plugin/**",
+        "$TURBO_ROOT$/.cursor/**"
       ],
       "outputs": [],
       "outputLogs": "errors-only"

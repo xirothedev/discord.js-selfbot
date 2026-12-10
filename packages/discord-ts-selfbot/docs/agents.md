@@ -6,4 +6,6 @@ Before any @discord-selfbot/core work, read `node_modules/@discord-selfbot/core/
 
 The reference is generated from the public typings. Exact types stay in `node_modules/@discord-selfbot/core/typings/index.d.ts`.
 
+Skills for common actions ship beside these docs in `node_modules/@discord-selfbot/core/skills/`. Install them with `npx skills sync`, or read one directly when the task matches it.
+
 <!-- END:discord-selfbot-core-agent-rules -->

@@ -13,7 +13,7 @@ The reference is generated from the public typings. Exact types stay in `typings
 
 ## Point AGENTS.md at the docs
 
-Copy `node_modules/@discord-selfbot/core/docs/AGENTS.md` into the project `AGENTS.md`, or add this block:
+Copy `node_modules/@discord-selfbot/core/docs/agents.md` into the project `AGENTS.md`, or add this block:
 
 ```md
 <!-- BEGIN:discord-selfbot-core-agent-rules -->
@@ -24,10 +24,28 @@ Before any @discord-selfbot/core work, read `node_modules/@discord-selfbot/core/
 
 The reference is generated from the public typings. Exact types stay in `node_modules/@discord-selfbot/core/typings/index.d.ts`.
 
+Skills for common actions ship beside these docs in `node_modules/@discord-selfbot/core/skills/`. Install them with `npx skills sync`, or read one directly when the task matches it.
+
 <!-- END:discord-selfbot-core-agent-rules -->
 ```
 
 An agent that reads `AGENTS.md` then opens the index and the page for the task. No MCP server is needed.
+
+## Install the skills
+
+The package ships skills for common actions at `node_modules/@discord-selfbot/core/skills/`. The Skills CLI installs them into your agent's own directory:
+
+```bash
+npx skills sync
+```
+
+Or install them from this repository:
+
+```bash
+npx skills add xirothedev/discord.js-selfbot
+```
+
+The shipped skills are `init`, `migrate-v13`, and `troubleshoot`.
 
 ## Keep the block current
 

@@ -33,6 +33,8 @@
     "typings",
     "dist",
     "docs",
+    "skills",
+    "!skills/**/evals",
     "README.md"
   ],
   "main": "./dist/node/index.cjs",
@@ -52,7 +54,8 @@
     "build": "bun run build:bun && bun run build:node",
     "build:bun": "bun build src/index.ts --target=bun --format=esm --outdir=dist --packages=external",
     "build:node": "bun build src/index.ts --target=node --format=esm --outfile=dist/node/index.mjs --packages=external && bun build src/index.ts --target=node --format=cjs --outfile=dist/node/index.cjs --packages=external",
-    "check": "bun check && bun run schema:check && bun run ratchet:check && bun run docs:check",
+    "check": "bun check && bun run schema:check && bun run ratchet:check && bun run docs:check && bun run skills:check",
+    "skills:check": "bun run ../../tools/skills/src/check.ts",
     "lint": "bun lint",
     "fmt": "bun fmt",
     "fmt:check": "bun fmt --check",

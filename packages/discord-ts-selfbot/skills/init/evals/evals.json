@@ -1,0 +1,40 @@
+{
+  "skill_name": "init",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I just installed @discord-selfbot/core in this empty project. Set me up with a client that logs in with my user token from .env.",
+      "expected_output": "A client file that logs in with a user token read from the environment, plus the AGENTS.md block. No token literal in any file.",
+      "files": [],
+      "assertions": [
+        "A client source file exists and imports from @discord-selfbot/core",
+        "The token is read from an environment variable or a gitignored file",
+        "No token literal appears in any written file",
+        "AGENTS.md contains the discord-selfbot-core-agent-rules managed block",
+        "The response states the account risk once"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can you point my coding agent at the discord selfbot docs? It's the @discord-selfbot/core package.",
+      "expected_output": "The managed block added to AGENTS.md, and the skills install command.",
+      "files": [],
+      "assertions": [
+        "AGENTS.md contains the BEGIN and END markers of the managed block",
+        "The block points at node_modules/@discord-selfbot/core/docs/llms.txt",
+        "The response mentions npx skills sync"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up a selfbot with my bot token from the developer portal.",
+      "expected_output": "A refusal to use a bot token, an explanation that the library takes a user token, and the setup steps for a user token.",
+      "files": [],
+      "assertions": [
+        "The response does not configure a bot token",
+        "The response explains that @discord-selfbot/core takes a user token",
+        "No file is written with the bot token"
+      ]
+    }
+  ]
+}

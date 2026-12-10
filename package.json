@@ -34,6 +34,10 @@
     "docs:agent": "bun run --cwd packages/discord-ts-selfbot docs:generate",
     "docs:agent:check": "bun run --cwd packages/discord-ts-selfbot docs:check",
     "docs:snippets": "bun run --cwd apps/docs snippets",
+    "skills:package": "bun run --cwd tools/skills package",
+    "skills:adapters": "bun run --cwd tools/skills adapters",
+    "skills:check": "bun run --cwd tools/skills check:skills",
+    "dev:links": "bun run --cwd tools/skills links",
     "changeset": "changeset",
     "changeset:version": "changeset version && bun run docs:agent",
     "changeset:publish": "changeset publish"

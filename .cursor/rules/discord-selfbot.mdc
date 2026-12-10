@@ -1,0 +1,6 @@
+---
+description: @discord-selfbot/core project instructions
+alwaysApply: true
+---
+
+This repository builds @discord-selfbot/core. Read `AGENTS.md` before changing anything. The public API index is `packages/discord-ts-selfbot/docs/llms.txt`. Contributor skills live in `.agents/skills/`.

@@ -25,6 +25,7 @@ import {
   renderVariablePage,
 } from './render';
 import { compareTrees, writeTree } from './tree';
+import { readSkills } from '@discord-ts-selfbot/skills-tools';
 
 const docsDir = path.resolve(import.meta.dir, '../..');
 const repoRoot = path.resolve(docsDir, '../..');
@@ -174,6 +175,10 @@ export function generateAgentDocs(options: { outputDir: string }): {
   }
 
   const guides = collectGuides();
+  const skills = readSkills(path.join(packageDir, 'skills')).map((skill) => ({
+    description: skill.description,
+    name: skill.name,
+  }));
   const links = buildLinkMap(pages, guides);
   const files = new Map<string, string>();
 
@@ -202,12 +207,13 @@ export function generateAgentDocs(options: { outputDir: string }): {
       guides,
       hasEvents,
       pages,
+      skills,
       version,
     })
   );
   files.set('README.md', renderReadme(version));
   // `agents.md` (lowercase) not `AGENTS.md`: the two differ only by case,
-  // which collapses into one file on macOS. The shipped block stays AGENTS.md.
+  // which collapses into one file on macOS. The file holds the AGENTS.md block.
   files.set('agents.md', renderAgentsMd());
 
   writeTree(options.outputDir, files);

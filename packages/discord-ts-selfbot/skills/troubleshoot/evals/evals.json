@@ -1,0 +1,50 @@
+{
+  "skill_name": "troubleshoot",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My selfbot crashes at login with a 401 Unauthorized from @discord-selfbot/core. Here is the log: evals/files/login-error.log",
+      "expected_output": "The failing layer named as login/token, the errors guide consulted, and a concrete check of the token and client signature.",
+      "files": ["evals/files/login-error.log"],
+      "assertions": [
+        "The response names the token or client signature as the likely cause",
+        "The response points at the bundled errors page",
+        "The response does not suggest retrying the 401",
+        "No secret is echoed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Every REST call is getting 429 and the client seems to hammer the API.",
+      "expected_output": "The rate-limit layer named, with the retry and bucket settings to tune instead of a blind retry loop.",
+      "files": [],
+      "assertions": [
+        "The response explains the rate-limit bucket or backoff",
+        "The response points at the bundled rate-limits page",
+        "The response recommends respecting the retry-after instead of hammering"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The client logs in but never becomes ready and keeps reconnecting.",
+      "expected_output": "The gateway layer named, with the close-code evidence to collect and the relevant pages.",
+      "files": [],
+      "assertions": [
+        "The response names the gateway layer",
+        "The response asks for the close code or logs",
+        "The response points at client-events or running-a-selfbot"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I set an HTTP proxy but connections are refused.",
+      "expected_output": "The proxy layer named, with the proxy URL parsed and the supported protocols checked.",
+      "files": [],
+      "assertions": [
+        "The response checks the proxy URL format",
+        "The response mentions the supported HTTP or SOCKS5 proxies",
+        "The response points at the bundled proxies page"
+      ]
+    }
+  ]
+}

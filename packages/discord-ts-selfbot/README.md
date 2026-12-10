@@ -37,7 +37,7 @@ Read [Token safety](https://xirothedev.github.io/discord.js-selfbot/docs/learn/w
 
 ## For coding agents
 
-The package ships version-matched docs at `docs/llms.txt`. Copy the block from `docs/AGENTS.md` into the project `AGENTS.md`:
+The package ships version-matched docs at `docs/llms.txt`. Copy the block from `docs/agents.md` into the project `AGENTS.md`:
 
 ```md
 <!-- BEGIN:discord-selfbot-core-agent-rules -->
@@ -52,6 +52,8 @@ The reference is generated from the public typings. Exact types stay in `node_mo
 ```
 
 The agent then reads `node_modules/@discord-selfbot/core/docs/llms.txt` before it writes code. No MCP server is needed.
+
+The package also ships skills for common actions at `skills/`. Install them into your agent with `npx skills sync`, or read one directly when a task matches it.
 
 ## Docs
 
