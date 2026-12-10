@@ -1,5 +1,11 @@
 # @discord-selfbot/core
 
+## 14.2.0
+
+### Minor Changes
+
+- 9179639: Add bundled agent skills (`init`, `migrate-v13`, `troubleshoot`), a generated repo-level `skills/` tree for the Skills CLI, and native Claude Code and Cursor adapters.
+
 ## 14.1.3
 
 ### Patch Changes
