@@ -1,0 +1,12 @@
+{
+  "author": {
+    "name": "xirothedev"
+  },
+  "description": "Version-matched docs and skills for @discord-selfbot/core.",
+  "displayName": "@discord-selfbot/core",
+  "homepage": "https://xirothedev.github.io/discord.js-selfbot/",
+  "license": "GPL-3.0-only",
+  "name": "discord-selfbot",
+  "repository": "https://github.com/xirothedev/discord.js-selfbot",
+  "version": "14.1.3"
+}

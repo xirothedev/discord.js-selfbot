@@ -1,0 +1,12 @@
+{
+  "name": "xirothedev",
+  "owner": {
+    "name": "xirothedev"
+  },
+  "plugins": [
+    {
+      "name": "discord-selfbot",
+      "source": "./"
+    }
+  ]
+}

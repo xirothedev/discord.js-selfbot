@@ -128,6 +128,14 @@ The checked-in `apps/docs/scripts/agent/api.json` file that holds the descriptio
 
 The plain-Markdown documentation corpus that ships with the package, written for coding agents. It holds the quick starts, Learn pages, guides, examples, an event catalog, and a generated reference for the runtime exports. Agents reach it through the project **AGENTS.md** block.
 
+## Skill
+
+A portable folder an agent loads on demand: a `SKILL.md` entry file with a name and a description, plus optional bundled scripts and references. The description decides when the agent reaches for it.
+
+## Agent adapter
+
+A generated packaging of the **skills** in one agent's native format, such as a Claude Code plugin or a Cursor rule. Most agents need none: the Skills CLI installs into their native skills directory.
+
 ## Raw data
 
 The JSON object received from the Discord API or gateway for a structure, before it is mapped onto object fields. The public aliases are named `Raw*Data`.

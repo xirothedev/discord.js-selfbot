@@ -90,3 +90,6 @@ apps/docs/next-env.d.ts
 
 # Local example config
 examples/auto-react/config.json
+
+# Skill eval workspaces
+packages/discord-ts-selfbot/skills/*-workspace/

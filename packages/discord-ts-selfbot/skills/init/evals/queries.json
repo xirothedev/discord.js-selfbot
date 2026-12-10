@@ -1,0 +1,36 @@
+[
+  {
+    "query": "how do I get started with @discord-selfbot/core",
+    "should_trigger": true
+  },
+  {
+    "query": "my selfbot project is empty, set it up so I can log in with my account token",
+    "should_trigger": true
+  },
+  {
+    "query": "can you add the agent instructions for the discord selfbot package to my AGENTS.md",
+    "should_trigger": true
+  },
+  {
+    "query": "I installed the discord selfbot library, write me a first client",
+    "should_trigger": true
+  },
+  {
+    "query": "where do I put my user token so the client picks it up",
+    "should_trigger": true
+  },
+  {
+    "query": "write a discord bot with slash commands using discord.js",
+    "should_trigger": false
+  },
+  {
+    "query": "how do I create a bot application in the discord developer portal",
+    "should_trigger": false
+  },
+  {
+    "query": "my existing selfbot disconnects after an hour, help me debug it",
+    "should_trigger": false
+  },
+  { "query": "explain what a selfbot is", "should_trigger": false },
+  { "query": "set up eslint in this repo", "should_trigger": false }
+]

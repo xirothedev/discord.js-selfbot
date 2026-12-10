@@ -25,6 +25,7 @@ import {
   renderVariablePage,
 } from './render';
 import { compareTrees, writeTree } from './tree';
+import { readSkills } from '../../../../tools/skills/src/skills';
 
 const docsDir = path.resolve(import.meta.dir, '../..');
 const repoRoot = path.resolve(docsDir, '../..');
@@ -174,6 +175,10 @@ export function generateAgentDocs(options: { outputDir: string }): {
   }
 
   const guides = collectGuides();
+  const skills = readSkills(path.join(packageDir, 'skills')).map((skill) => ({
+    description: skill.description,
+    name: skill.name,
+  }));
   const links = buildLinkMap(pages, guides);
   const files = new Map<string, string>();
 
@@ -202,6 +207,7 @@ export function generateAgentDocs(options: { outputDir: string }): {
       guides,
       hasEvents,
       pages,
+      skills,
       version,
     })
   );

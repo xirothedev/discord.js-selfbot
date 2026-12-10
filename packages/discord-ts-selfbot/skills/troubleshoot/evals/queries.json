@@ -1,0 +1,33 @@
+[
+  {
+    "query": "my selfbot gets 401 unauthorized when logging in",
+    "should_trigger": true
+  },
+  {
+    "query": "the discord client keeps reconnecting and never becomes ready",
+    "should_trigger": true
+  },
+  {
+    "query": "all my REST calls return 429, how do I tune the rate limiter",
+    "should_trigger": true
+  },
+  {
+    "query": "my socks5 proxy is not working with this library",
+    "should_trigger": true
+  },
+  {
+    "query": "voice join fails silently in @discord-selfbot/core",
+    "should_trigger": true
+  },
+  {
+    "query": "how do rate limits work on the discord API",
+    "should_trigger": false
+  },
+  {
+    "query": "write a function that retries a fetch on 500",
+    "should_trigger": false
+  },
+  { "query": "configure a proxy for curl", "should_trigger": false },
+  { "query": "why is my discord bot offline", "should_trigger": false },
+  { "query": "set up a new selfbot project", "should_trigger": false }
+]

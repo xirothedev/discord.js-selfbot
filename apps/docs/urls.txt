@@ -5,6 +5,7 @@
 /docs#start-here
 /docs#what-this-fork-adds
 /docs/agents
+/docs/agents#install-the-skills
 /docs/agents#keep-the-block-current
 /docs/agents#next
 /docs/agents#point-agentsmd-at-the-docs

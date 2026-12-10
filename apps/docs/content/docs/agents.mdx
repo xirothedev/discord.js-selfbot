@@ -29,6 +29,22 @@ The reference is generated from the public typings. Exact types stay in `node_mo
 
 An agent that reads `AGENTS.md` then opens the index and the page for the task. No MCP server is needed.
 
+## Install the skills
+
+The package ships skills for common actions at `node_modules/@discord-selfbot/core/skills/`. The Skills CLI installs them into your agent's own directory:
+
+```bash
+npx skills sync
+```
+
+Or install them from this repository:
+
+```bash
+npx skills add xirothedev/discord.js-selfbot
+```
+
+The shipped skills are `init`, `migrate-v13`, and `troubleshoot`.
+
 ## Keep the block current
 
 The block ships with the package version. Re-copy it after a major upgrade. The markers let you replace only that block and keep the rest of the project instructions.

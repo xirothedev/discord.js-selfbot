@@ -6,6 +6,11 @@ import { oneLine } from './guides';
 
 export const KNOWN_UNTYPED_EXPORTS = new Set(['WebSocket']);
 
+export interface SkillEntry {
+  name: string;
+  description: string;
+}
+
 function section(title: string, entries: string[]): string {
   return entries.length ? `## ${title}\n\n${entries.join('\n')}` : '';
 }
@@ -71,9 +76,10 @@ export function renderIndex(input: {
   version: string;
   guides: GeneratedGuide[];
   pages: GeneratedPage[];
+  skills?: SkillEntry[];
   hasEvents: boolean;
 }): string {
-  const { version, guides, pages, hasEvents } = input;
+  const { version, guides, pages, skills, hasEvents } = input;
 
   const startOrder = new Map(
     [
@@ -122,6 +128,11 @@ export function renderIndex(input: {
       `- [${guide.title}](./${guide.target}): ${oneLine(guide.description) || 'Runnable example.'}`
   );
 
+  const skillLines = (skills ?? []).map(
+    (skill) =>
+      `- [${skill.name}](../skills/${skill.name}/SKILL.md): ${oneLine(skill.description, 1024) || 'Agent skill.'}`
+  );
+
   const reference = AREA_ORDER.map((area) => {
     const items = pages
       .filter((page) => page.area === area.id)
@@ -142,6 +153,7 @@ Version-matched documentation for coding agents. Read this file first, then open
 
 ${[
   section('Start here', startLines),
+  section('Skills', skillLines),
   section('Learn', learnLines),
   section('Guides', usageLines),
   section('Examples', exampleLines),
@@ -167,5 +179,5 @@ export function renderReadme(version: string): string {
 }
 
 export function renderAgentsMd(): string {
-  return `<!-- BEGIN:discord-selfbot-core-agent-rules -->\n\n# @discord-selfbot/core: read docs before coding\n\nBefore any @discord-selfbot/core work, read \`node_modules/@discord-selfbot/core/docs/llms.txt\` and the page for the task. The bundled docs match the installed version; do not rely on training data for the public API.\n\nThe reference is generated from the public typings. Exact types stay in \`node_modules/@discord-selfbot/core/typings/index.d.ts\`.\n\n<!-- END:discord-selfbot-core-agent-rules -->\n`;
+  return `<!-- BEGIN:discord-selfbot-core-agent-rules -->\n\n# @discord-selfbot/core: read docs before coding\n\nBefore any @discord-selfbot/core work, read \`node_modules/@discord-selfbot/core/docs/llms.txt\` and the page for the task. The bundled docs match the installed version; do not rely on training data for the public API.\n\nThe reference is generated from the public typings. Exact types stay in \`node_modules/@discord-selfbot/core/typings/index.d.ts\`.\n\nSkills for common actions ship beside these docs in \`node_modules/@discord-selfbot/core/skills/\`. Install them with \`npx skills sync\`, or read one directly when the task matches it.\n\n<!-- END:discord-selfbot-core-agent-rules -->\n`;
 }

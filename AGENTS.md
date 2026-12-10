@@ -29,6 +29,8 @@ Before you change the public API, read `packages/discord-ts-selfbot/docs/llms.tx
 
 The corpus source is `apps/docs/scripts/agent/api.json` plus the Markdown under `apps/docs/content/docs`.
 
+Skills are the action layer: shipped skills live in `packages/discord-ts-selfbot/skills/`, contributor skills in `.agents/skills/`. Run `bun run skills:check` after changing either.
+
 <!-- END:discord-selfbot-core-agent-rules -->
 
 ## Commands (run from root)

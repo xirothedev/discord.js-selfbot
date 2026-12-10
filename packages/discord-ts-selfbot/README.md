@@ -53,6 +53,8 @@ The reference is generated from the public typings. Exact types stay in `node_mo
 
 The agent then reads `node_modules/@discord-selfbot/core/docs/llms.txt` before it writes code. No MCP server is needed.
 
+The package also ships skills for common actions at `skills/`. Install them into your agent with `npx skills sync`, or read one directly when a task matches it.
+
 ## Docs
 
 - [Documentation](https://xirothedev.github.io/discord.js-selfbot/)
