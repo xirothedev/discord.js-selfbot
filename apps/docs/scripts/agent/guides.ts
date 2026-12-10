@@ -53,7 +53,8 @@ export function collectGuides(): GeneratedGuide[] {
   };
 
   add(path.join(contentDir, 'index.mdx'), 'index.md');
-  for (const group of ['getting-started', 'guides', 'examples']) {
+  add(path.join(contentDir, 'agents.mdx'), 'agents.md');
+  for (const group of ['quick-start', 'learn', 'guides', 'examples']) {
     const root = path.join(contentDir, group);
     for (const file of walk(root).filter((candidate) =>
       candidate.endsWith('.mdx')
@@ -82,15 +83,13 @@ export function buildLinkMap(
     if (target === 'index.md') {
       continue;
     }
+    if (target === 'agents.md') {
+      links.set('/docs/agents', target);
+      continue;
+    }
     const [group, name] = target.split('/');
-    if (group === 'getting-started') {
-      links.set(`/docs/getting-started/${name.replace(/\.md$/u, '')}`, target);
-    }
-    if (group === 'guides') {
-      links.set(`/docs/guides/${name.replace(/\.md$/u, '')}`, target);
-    }
-    if (group === 'examples') {
-      links.set(`/docs/examples/${name.replace(/\.md$/u, '')}`, target);
+    if (['quick-start', 'learn', 'guides', 'examples'].includes(group)) {
+      links.set(`/docs/${group}/${name.replace(/\.md$/u, '')}`, target);
     }
   }
 
@@ -108,8 +107,20 @@ function fallbackFor(target: string): string | undefined {
   if (target === '/docs/examples') {
     return 'examples/index.md';
   }
+  if (target === '/docs/quick-start') {
+    return 'quick-start/client.md';
+  }
+  if (target === '/docs/learn') {
+    return 'learn/what-is-a-selfbot.md';
+  }
+  if (target === '/docs/agents') {
+    return 'agents.md';
+  }
   if (target === '/docs/getting-started') {
-    return 'getting-started/installation.md';
+    return 'quick-start/client.md';
+  }
+  if (target === '/docs/guides') {
+    return 'guides/messages.md';
   }
   if (target.startsWith('/docs/api/')) {
     return 'reference/index.md';

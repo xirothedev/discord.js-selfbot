@@ -39,7 +39,7 @@ Do not edit `content/docs/api/` by hand. Edit `scripts/agent/api.json` or the ty
 
 ## Deployment
 
-The static site is exported to `out/` and deployed to GitHub Pages by `.github/workflows/docs-deploy.yml`. The production base path is `/discord.js-selfbot`.
+The app now runs as a Next.js server (`next start`) because the experimental Go route handler in `app/api/experiment/route.go` is always dynamic and cannot be statically exported. The production base path is `/discord.js-selfbot`. The former GitHub Pages static export is no longer possible; a server host must be chosen before `.github/workflows/docs-deploy.yml` can deploy again.
 
 ## Design and terms
 

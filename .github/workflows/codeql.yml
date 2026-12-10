@@ -28,7 +28,7 @@ jobs:
       security-events: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@v7.0.1
         with:
           # Full history: CodeQL PR analysis fetches the base ref to
           # compute the diff range. A shallow checkout makes that
@@ -36,11 +36,11 @@ jobs:
           fetch-depth: 0
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@096a89ea781ad15884828b1490898d6948bd1605 # v3.39.3
+        uses: github/codeql-action/init@v4.39.5
         with:
           languages: javascript-typescript
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@096a89ea781ad15884828b1490898d6948bd1605 # v3.39.3
+        uses: github/codeql-action/analyze@v4.39.5
         with:
           category: '/language:javascript-typescript'

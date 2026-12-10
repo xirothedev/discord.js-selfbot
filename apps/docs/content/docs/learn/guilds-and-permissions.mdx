@@ -1,0 +1,95 @@
+---
+title: Guilds and permissions
+description: Guilds, channels, members, roles, permission overwrites, and settings.
+---
+
+## The problem
+
+You need to find a channel by name, check whether the account may post there, list the members, read a role, and maybe change a guild setting. All of that hangs off one [Guild](/docs/api/structures/guild) object, and most of it is permission-checked by Discord.
+
+## Guilds and channels
+
+A **guild** is a Discord server. `client.guilds` is a [GuildManager](/docs/api/managers/guild-manager), and each guild holds its channels, members, roles, and emojis.
+
+```ts
+const guild = client.guilds.cache.get('guild-id') ?? (await client.guilds.fetch('guild-id'));
+
+const channel = guild.channels.cache.find(
+  (candidate) => candidate.name === 'general'
+);
+if (!channel) throw new Error('No #general channel.');
+```
+
+A [Channel](/docs/api/structures/channel) is a guild channel, a DM, or a group DM. Guild channels narrow further into text, voice, forum, and thread classes. Check the type before calling a type-specific method.
+
+## Members
+
+```ts
+await guild.members.fetch();
+console.log(`${guild.memberCount} members cached.`);
+
+const result = await guild.members.search({ query: 'bun', limit: 10 });
+for (const member of result.values()) {
+  console.log(member.user.tag);
+}
+```
+
+A [GuildMember](/docs/api/structures/guild-member) is a user plus guild-specific state: nickname, roles, join date. The user object is `member.user`. Fetching members of a large guild is chunked and can take time.
+
+## Roles and permissions
+
+```ts
+const role = guild.roles.cache.find((candidate) => candidate.name === 'Moderator');
+console.log(role?.permissions.has('ManageMessages'));
+
+const canPost = channel.permissionsFor(client.user);
+if (!canPost?.has('SendMessages')) {
+  throw new Error('The account cannot send messages there.');
+}
+```
+
+A [Role](/docs/api/structures/role) carries a [Permissions](/docs/api/utilities/permissions) bitfield. `permissionsFor()` resolves the final permissions of a user in a channel: base role permissions, then channel overwrites.
+
+## Overwrites
+
+A [PermissionOverwrites](/docs/api/structures/permission-overwrites) entry allows or denies a permission for one role or one member in one channel.
+
+```ts
+const overwrite = channel.permissionOverwrites.cache.get(role.id);
+console.log(overwrite?.allow.has('ViewChannel'), overwrite?.deny.has('SendMessages'));
+```
+
+Overwrites are applied per channel. A member with an explicit overwrite may pass a check that the role alone would fail.
+
+## Metadata and settings
+
+```ts
+await guild.fetchVanityData();
+console.log(guild.vanityURLCode, guild.topEmojis());
+
+const preview = await guild.fetchPreview();
+console.log(preview.name, preview.memberCount);
+```
+
+`GuildSettingManager#edit` sends a guild settings payload:
+
+```ts
+await guild.settings.edit({
+  // Fields accepted by the guild settings endpoint.
+});
+```
+
+<Accordions>
+<Accordion title="Destructive guild operations">
+  `guild.leave()` leaves the guild. `guild.delete()` permanently deletes a guild the account owns. Both are destructive: never call them from an automated loop without a confirmation step. Setting a vanity code or enabling community features changes public state and needs the matching permissions.
+</Accordion>
+</Accordions>
+
+## What this unlocks
+
+You can act on any object the account can see. The next page turns those actions into responses to commands and components.
+
+## Next
+
+- [Interactions](/docs/learn/interactions)
+- [Guide: guilds](/docs/guides/guilds)

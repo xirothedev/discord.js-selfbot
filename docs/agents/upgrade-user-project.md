@@ -29,7 +29,7 @@ to `@discord-selfbot/core` v14. The mechanical half belongs to
    `setStyle`, and prints the marker list.
 4. **Resolve every marker.** For each `TODO(codemod:<rule-id>)` line, open the
    linked docs anchor (sections of
-   `apps/docs/content/docs/getting-started/migration-v13.mdx`, plus
+   `apps/docs/content/docs/guides/migration-v13.mdx`, plus
    `project/v14-parity` and `project/safety`) and apply the documented manual
    step. Stubbed relationship mutations, MFA methods, `Util.removeMentions`,
    dead automod events, `StoreChannel`, deprecated client options, and the

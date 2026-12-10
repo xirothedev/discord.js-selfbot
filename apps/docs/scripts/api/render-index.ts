@@ -75,7 +75,7 @@ export function renderApiIndex(input: ApiIndexInput): string {
     '',
     '## What is excluded',
     '',
-    '- v13 aliases. See the [migration guide](/docs/getting-started/migration-v13) for the rename table.',
+    '- v13 aliases. See the [migration guide](/docs/guides/migration-v13) for the rename table.',
     '- Re-exports from `@discordjs/builders` and other external packages. Read the upstream discord.js docs for those.',
     '',
     input.aliases.length

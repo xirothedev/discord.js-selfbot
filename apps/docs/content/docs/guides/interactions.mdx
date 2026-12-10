@@ -3,38 +3,40 @@ title: Interactions
 description: Register slash commands, handle components and modals, and collect responses.
 ---
 
-## Register slash commands
+You get a registered slash command, a handler for commands and components, a modal flow, and a collector.
+
+## What it assumes
+
+- [Interactions](/docs/learn/interactions): commands, the three-second rule, components, modals, and collectors.
+
+## Steps
+
+### 1. Register the commands
 
 ```ts
-import { Client, Events } from '@discord-selfbot/core';
 import type { ApplicationCommandData } from '@discord-selfbot/core';
 
 const commands: ApplicationCommandData[] = [
   { name: 'ping', description: 'Replies with Pong!' },
 ];
 
-const client = new Client();
-
-client.once(Events.CLIENT_READY, async (readyClient) => {
+client.once(Events.CLIENT_READY, async (readyClient: Client<true>) => {
   await readyClient.application.commands.set(commands);
 });
 ```
 
-`client.application` is typed as `ClientApplication`. Commands registered here are global. Guild-scoped commands are available through `guild.commands`.
+Global commands can take time to appear. `guild.commands` is instant for one guild.
 
-## Handle an interaction
+### 2. Handle the command
 
 ```ts
 client.on(Events.InteractionCreate, async (interaction) => {
   if (!interaction.isCommand()) return;
-
-  if (interaction.commandName === 'ping') {
-    await interaction.reply('Pong!');
-  }
+  if (interaction.commandName === 'ping') await interaction.reply('Pong!');
 });
 ```
 
-Use `deferReply()` before work that takes longer than three seconds:
+### 3. Defer slow work
 
 ```ts
 await interaction.deferReply();
@@ -42,9 +44,7 @@ const result = await doSlowWork();
 await interaction.editReply(result);
 ```
 
-## Buttons and select menus
-
-Build a row with the v14 builders:
+### 4. Await a button
 
 ```ts
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from '@discord-selfbot/core';
@@ -55,16 +55,6 @@ const row = new ActionRowBuilder().addComponents(
 
 const message = await channel.send({ content: 'Continue?', components: [row] });
 
-const interaction = await message.awaitMessageComponent({
-  time: 15_000,
-});
-
-await interaction.update({ content: 'Confirmed.', components: [] });
-```
-
-`awaitMessageComponent` rejects when the timeout expires. Catch the timeout and disable the components:
-
-```ts
 try {
   const interaction = await message.awaitMessageComponent({ time: 15_000 });
   await interaction.update({ content: 'Confirmed.', components: [] });
@@ -73,7 +63,7 @@ try {
 }
 ```
 
-## Collect multiple interactions
+### 5. Collect several interactions
 
 ```ts
 const collector = message.createMessageComponentCollector({ time: 60_000 });
@@ -85,56 +75,47 @@ collector.on('collect', async (interaction) => {
   }
 });
 
-collector.on('end', () => {
-  console.log('Collector finished.');
-});
+collector.on('end', () => console.log('Collector finished.'));
 ```
 
-The collector returns an `InteractionCollector`. It listens to `INTERACTION_CREATE` on the gateway; the handler is wired in this fork, so no manual gateway patch is needed.
-
-## Modals
+### 6. Handle a modal
 
 ```ts
-import { ActionRowBuilder, ModalBuilder, TextInputBuilder, TextInputStyle } from '@discord-selfbot/core';
-
-const modal = new ModalBuilder().setCustomId('feedback').setTitle('Feedback').addComponents(
-  new ActionRowBuilder().addComponents(
-    new TextInputBuilder()
-      .setCustomId('body')
-      .setLabel('Your feedback')
-      .setStyle(TextInputStyle.Paragraph),
-  ),
-);
+const modal = new ModalBuilder()
+  .setCustomId('feedback')
+  .setTitle('Feedback')
+  .addComponents(
+    new ActionRowBuilder().addComponents(
+      new TextInputBuilder()
+        .setCustomId('body')
+        .setLabel('Your feedback')
+        .setStyle(TextInputStyle.Paragraph),
+    ),
+  );
 
 await interaction.showModal(modal);
 ```
-
-Handle the submit with `Events.InteractionCreate` and `interaction.isModalSubmit()`:
 
 ```ts
 client.on(Events.InteractionCreate, async (interaction) => {
   if (!interaction.isModalSubmit()) return;
   if (interaction.customId !== 'feedback') return;
-
-  await interaction.reply({ content: `Received: ${interaction.fields.getTextInputValue('body')}` });
+  await interaction.reply(`Received: ${interaction.fields.getTextInputValue('body')}`);
 });
 ```
 
-## Autocomplete
+### 7. Answer autocomplete
 
 ```ts
-client.on(Events.InteractionCreate, async (interaction) => {
-  if (!interaction.isAutocomplete()) return;
-
+if (interaction.isAutocomplete()) {
   const focused = interaction.options.getFocused();
   const choices = ['alpha', 'beta', 'gamma'].filter((choice) => choice.startsWith(focused));
-
   await interaction.respond(choices.map((choice) => ({ name: choice, value: choice })));
-});
+}
 ```
 
 ## Next
 
-- [Voice](/docs/guides/voice)
+- [Guilds](/docs/guides/guilds)
 - [API: InteractionCollector](/docs/api/structures/interaction-collector)
 - [API: Structures](/docs/api/structures)

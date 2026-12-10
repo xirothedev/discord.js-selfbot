@@ -60,6 +60,23 @@ function renderCallouts(body: string): string {
   );
 }
 
+function renderAccordions(body: string): string {
+  return body
+    .replaceAll(/<\/?Accordions\b[^>]*>/gu, '')
+    .replaceAll(
+      /<Accordion\b(?<attributes>[^>]*)>(?<inner>[\s\S]*?)<\/Accordion>/gu,
+      (_match, attributes: string, inner: string) => {
+        const title = attribute(attributes, 'title') ?? 'Aside';
+        const text = dedent(inner).trim();
+        const quoted = text
+          .split('\n')
+          .map((line) => (line.length ? `> ${line}` : '>'))
+          .join('\n');
+        return `> **Aside: ${title}**\n>\n${quoted}`;
+      }
+    );
+}
+
 function renderCards(body: string): string {
   return body.replaceAll(
     /<Cards\b[^>]*>(?<inner>[\s\S]*?)<\/Cards>/gu,
@@ -175,6 +192,7 @@ export function convertMdx(
 
   body = renderIncludes(body, options.include);
   body = renderCallouts(body);
+  body = renderAccordions(body);
   body = renderCards(body);
   body = renderTabs(body);
   body = stripRemainingComponents(body);

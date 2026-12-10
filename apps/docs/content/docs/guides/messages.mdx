@@ -3,23 +3,28 @@ title: Messages
 description: Send, edit, react, search, and manage message state.
 ---
 
-## Send and reply
+You get a message handler that sends, replies, edits, reacts, attaches files, searches history, and changes how messages appear for your account.
+
+## What it assumes
+
+- [Messages](/docs/learn/messages): the [Message](/docs/api/structures/message) structure and what each operation changes.
+
+## Steps
+
+### 1. Send and reply
 
 ```ts
 await channel.send('Hello from Bun.');
 
 client.on(Events.MessageCreate, async (message) => {
-  if (message.author.id === client.user?.id) return;
-
-  if (message.content === '!ping') {
-    await message.reply('Pong!');
-  }
+  if (message.author?.id === client.user?.id) return;
+  if (message.content === '!ping') await message.reply('Pong!');
 });
 ```
 
 `Message#reply` creates a reply reference. Use `channel.send` when you do not want the reference.
 
-## Edit and delete
+### 2. Edit and delete
 
 ```ts
 const sent = await channel.send('Draft');
@@ -27,18 +32,18 @@ await sent.edit('Final text');
 await sent.delete();
 ```
 
-Deleting your own message is safe. Deleting another user&apos;s message requires the `MANAGE_MESSAGES` permission and may be logged in the audit log.
+Deleting another user&apos;s message needs the `MANAGE_MESSAGES` permission and may be logged in the audit log.
 
-## Reactions
+### 3. React
 
 ```ts
 await message.react('✅');
 await message.reactions.cache.get('✅')?.users.remove(client.user);
 ```
 
-`MessageReaction#users` is a manager; fetch it before removing users if the reaction is uncached.
+`MessageReaction#users` is a manager. Fetch it before removing users when the reaction is not cached.
 
-## Attachments
+### 4. Attach a file
 
 ```ts
 import { AttachmentBuilder } from '@discord-selfbot/core';
@@ -47,32 +52,20 @@ const file = new AttachmentBuilder(Buffer.from('hello'), { name: 'hello.txt' });
 await message.reply({ content: 'File attached.', files: [file] });
 ```
 
-`AttachmentBuilder` accepts a `Buffer`, a stream, or a file path. The v13 `MessageAttachment` class still exists, but new code should use `AttachmentBuilder`.
+`AttachmentBuilder` accepts a `Buffer`, a stream, or a file path. `MessageAttachment` still exists as the v13 name.
 
-## Message state
-
-These selfbot-only methods change how the message appears for your account:
+### 5. Change message state
 
 ```ts
 await message.markRead();
 await message.markUnread();
-
 await message.suppressEmbeds(true);
 await message.removeAttachments();
 ```
 
-`removeAttachments()` removes the attachments from the message. `suppressEmbeds(true)` hides link previews; pass `false` to restore them.
+These are selfbot-only: they change what your account sees, not what everyone sees. `suppressEmbeds(false)` restores link previews.
 
-## Report a message
-
-```ts
-const result = await message.report([3, 28, 72]);
-console.log(result.report_id);
-```
-
-The breadcrumb numbers are the report menu choices. The API returns a report id. Use this sparingly; false reports can affect the account.
-
-## Search
+### 6. Search history
 
 ```ts
 const result = await channel.messages.search({
@@ -85,17 +78,15 @@ const result = await channel.messages.search({
 console.log(result.total, result.messages.size);
 ```
 
-Search is capped at 25 results per request. The result contains a `messages` collection and a `total` count. In guild channels, you can also filter by `authors`, `mentions`, `channels`, `has`, `pinned`, and `nsfw`.
+Search is capped at 25 results per request. Guild channels also filter by `authors`, `mentions`, `channels`, `has`, `pinned`, and `nsfw`.
 
-## Fetch a partial message
+### 7. Fetch a partial message
 
 ```ts
-if (message.partial) {
-  await message.fetch();
-}
+if (message.partial) await message.fetch();
 ```
 
-Fetching fills the missing fields. It makes a REST request, so handle rate limits and errors.
+Fetching makes a REST request. Handle rate limits and errors.
 
 ## Next
 

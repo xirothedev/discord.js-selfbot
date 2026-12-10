@@ -3,7 +3,7 @@
 **Status:** Accepted
 
 The v13→v14 name and option changes already exist as prose tables in
-`apps/docs/content/docs/getting-started/migration-v13.mdx` and
+`apps/docs/content/docs/guides/migration-v13.mdx` and
 `apps/docs/content/docs/project/v14-parity.mdx`. If the codemod kept its own
 copy of those lists, the two would drift silently.
 

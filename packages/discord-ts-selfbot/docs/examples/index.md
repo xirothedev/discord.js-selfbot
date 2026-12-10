@@ -9,7 +9,7 @@ DISCORD_TOKEN=your-token bun run --cwd apps/examples-js basic
 
 > **Use a test account**
 >
-> These examples log in as a user account. Read [Token safety](../getting-started/token-safety.md) first.
+> These examples log in as a user account. Read [token safety](../learn/what-is-a-selfbot.md#the-user-token) first.
 
 - [Basic client](basic-client.md) — Create a client and reply to a ping message.
 - [Events and partials](events.md) — Enable partials and read the gateway status.

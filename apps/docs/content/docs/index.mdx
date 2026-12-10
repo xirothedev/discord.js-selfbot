@@ -14,14 +14,19 @@ This documentation covers `@discord-selfbot/core@14.0.2`, a fork of `discord.js-
 
 <Cards>
   <Card
-    title="Installation"
-    href="/docs/getting-started/installation"
-    description="Install the package with Bun and create your first client."
+    title="Quick start: gateway client"
+    href="/docs/quick-start/client"
+    description="Install the package and run your first client."
   />
   <Card
-    title="Token safety"
-    href="/docs/getting-started/token-safety"
-    description="How to store a user token and what can go wrong."
+    title="Learn"
+    href="/docs/learn/what-is-a-selfbot"
+    description="A concept-first tutorial, from the user account to voice."
+  />
+  <Card
+    title="Guides"
+    href="/docs/guides/messages"
+    description="One page per task: messages, guilds, interactions, voice."
   />
   <Card
     title="API reference"
@@ -33,7 +38,22 @@ This documentation covers `@discord-selfbot/core@14.0.2`, a fork of `discord.js-
     href="/docs/examples/basic-client"
     description="Runnable TypeScript and JavaScript examples."
   />
+  <Card
+    title="Coding agents"
+    href="/docs/agents"
+    description="Give an agent the version-matched docs."
+  />
 </Cards>
+
+<a id="guides" />
+
+## How this documentation is organized
+
+- **Quick start** gets one mode of use running: a gateway client, REST-only calls, or a webhook.
+- **Learn** is the tutorial. It teaches each concept once, in an order where every idea builds on the ones before it.
+- **Guides** are tasks. They assume you know the concepts and link back to them.
+- **API reference** describes each public export.
+- **Examples** are complete programs, checked against the source.
 
 ## What this fork adds
 
@@ -43,21 +63,8 @@ This documentation covers `@discord-selfbot/core@14.0.2`, a fork of `discord.js-
 - **Test seam:** a fake Discord HTTP and WebSocket server in `packages/test-harness`, with no real token or network.
 - **TypeScript source:** every module under `src/` is TypeScript, and Bun runs it directly.
 
-## Guides
-
-<Cards>
-  <Card title="Client and events" href="/docs/guides/client-events" description="Client options, gateway events, partials, and status." />
-  <Card title="Messages" href="/docs/guides/messages" description="Send, edit, react, search, and manage message state." />
-  <Card title="Interactions" href="/docs/guides/interactions" description="Slash commands, components, modals, and collectors." />
-  <Card title="Voice" href="/docs/guides/voice" description="Join a channel, play media, and disconnect cleanly." />
-  <Card title="Calls" href="/docs/guides/calls" description="DM and group calls, ringing, and message requests." />
-  <Card title="Recording" href="/docs/guides/recording" description="Record audio and video through ffmpeg." />
-</Cards>
-
 ## Project
 
 - [v14 parity report](/docs/project/v14-parity)
 - [Changelog](/docs/project/changelog)
-- [Contributing](/docs/project/contributing)
 - [Safety](/docs/project/safety)
-- [License](/docs/project/license)

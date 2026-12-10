@@ -94,7 +94,7 @@ const HomePage = () => (
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href="/docs/getting-started/installation"
+              href="/docs/quick-start/client"
               className="bg-discord-blurple inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
               Get started
@@ -219,7 +219,7 @@ await client.login(process.env.DISCORD_TOKEN);`}</code>
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
-            href="/docs/getting-started/installation"
+            href="/docs/quick-start/client"
             className="bg-discord-blurple inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             Installation

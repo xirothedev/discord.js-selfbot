@@ -78,24 +78,25 @@ export function renderIndex(input: {
   const startOrder = new Map(
     [
       'index.md',
-      'getting-started/installation.md',
-      'getting-started/token-safety.md',
-      'getting-started/first-client.md',
-      'getting-started/agents.md',
-      'getting-started/migration-v13.md',
+      'quick-start/client.md',
+      'quick-start/rest.md',
+      'quick-start/webhook.md',
+      'agents.md',
     ].map((target, index) => [target, index])
   );
   const start = guides
     .filter(
       (guide) =>
         guide.target === 'index.md' ||
-        guide.target.startsWith('getting-started/')
+        guide.target.startsWith('quick-start/') ||
+        guide.target === 'agents.md'
     )
     .toSorted(
       (left, right) =>
         (startOrder.get(left.target) ?? 99) -
         (startOrder.get(right.target) ?? 99)
     );
+  const learn = guides.filter((guide) => guide.target.startsWith('learn/'));
   const usage = guides.filter((guide) => guide.target.startsWith('guides/'));
   const examples = guides.filter((guide) =>
     guide.target.startsWith('examples/')
@@ -108,6 +109,10 @@ export function renderIndex(input: {
         `- [${guide.title}](./${guide.target}): ${oneLine(guide.description) || 'Start here.'}`
     ),
   ];
+  const learnLines = learn.map(
+    (guide) =>
+      `- [${guide.title}](./${guide.target}): ${oneLine(guide.description) || 'Learn the concept.'}`
+  );
   const usageLines = usage.map(
     (guide) =>
       `- [${guide.title}](./${guide.target}): ${oneLine(guide.description) || 'Usage guide.'}`
@@ -137,6 +142,7 @@ Version-matched documentation for coding agents. Read this file first, then open
 
 ${[
   section('Start here', startLines),
+  section('Learn', learnLines),
   section('Guides', usageLines),
   section('Examples', exampleLines),
   section('API reference', [

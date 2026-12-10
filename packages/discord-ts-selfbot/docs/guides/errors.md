@@ -1,78 +1,56 @@
 # Errors
 
-The REST layer throws three error classes. The project glossary fixes
-these names. Do not invent new ones.
+You get a triage path for every REST failure: what it is, whether to retry, and what to fix instead.
 
-## Classes
+## What it assumes
 
-| Class | When it throws |
-| --- | --- |
-| `DiscordAPIError` | Discord answered with a JSON error. Has both codes. |
-| `HTTPError` | No JSON to parse, or no response at all. |
-| `RateLimitError` | The 429 retry bound was reached, or `rejectOnRateLimit` matched. |
-| `MissingTokenError` | No usable token. Thrown before the HTTP layer. Never retried. |
+- [REST and rate limits](../learn/rest-and-rate-limits.md#errors): the four error classes.
 
-## Status versus code
+## Steps
 
-`status` is the HTTP status. `code` is the Discord JSON code, or a
-synthetic `500` when no JSON exists. Do not mix them:
+### 1. Classify the error
 
 ```ts
-import { DiscordAPIError, HTTPError } from '@discord-selfbot/core';
+import { DiscordAPIError, HTTPError, MissingTokenError, RateLimitError } from '@discord-selfbot/core';
 
 try {
   await client.api.users('@me').get();
 } catch (error) {
-  if (error instanceof DiscordAPIError) {
-    console.log(error.httpStatus, error.code); // 403, 50013
-  }
-  if (error instanceof HTTPError) {
-    console.log(error.status, error.code, error.retryable);
-  }
+  if (error instanceof DiscordAPIError) console.log('Discord said no:', error.httpStatus, error.code);
+  else if (error instanceof HTTPError) console.log('No usable response:', error.status, error.retryable);
+  else if (error instanceof RateLimitError) console.log('Still limited:', error.retryAfter);
+  else if (error instanceof MissingTokenError) console.log('Fix the stored token.');
+  else throw error;
 }
 ```
 
-A non-JSON `401` from a proxy page is an `HTTPError` with
-`status: 401` and `retryable: false`. It never looks like a `500`.
-The parse-fail path keeps `res.status`.
+`status` is the HTTP status. `code` is Discord's JSON code, or a synthetic `500` when no JSON exists. Do not mix them.
 
-## Retryable
+### 2. Decide whether to retry
 
-`HTTPError.retryable` is `true` for network failures, timeouts, and
-`5xx`. It is `false` for `4xx` and for body parse failures. Use it to
-decide whether a retry is safe:
+`HTTPError.retryable` is `true` for network failures, timeouts, and 5xx. It is `false` for 4xx and body parse failures.
 
 | Case | retryable |
 | --- | --- |
 | Timeout or connection reset | `true` |
-| `500`–`599` after `retryLimit` | `true` |
-| `401`, `403`, or proxy HTML error page | `false` |
+| `500`-`599` after `retryLimit` | `true` |
+| `401`, `403`, or a proxy HTML error page | `false` |
 | `429` past `maxRateLimitRetries` (throws `RateLimitError`) | n/a |
 
-`cause` holds the original error for network and parse failures.
+### 3. Keep the original cause
 
-## Missing token
+`cause` holds the original error for network and parse failures. Log it; do not discard it.
 
-```ts
-import { MissingTokenError } from '@discord-selfbot/core';
+### 4. Fix a missing token
 
-try {
-  await client.api.users('@me').get();
-} catch (error) {
-  if (error instanceof MissingTokenError) {
-    // Fix the stored token. Retrying cannot help.
-  }
-}
-```
+[MissingTokenError](../reference/rest/missing-token-error.md) (`code: 'TOKEN_MISSING'`) is thrown before any HTTP is sent. It is terminal. An empty or missing stored token is the usual cause.
 
-An empty or missing token throws `MissingTokenError` (`code:
-'TOKEN_MISSING'`) before any HTTP is sent. It is terminal. Check the
-stored-token path when you see it: an empty unsealed value is the usual
-cause.
+### 5. Handle a non-JSON 401
+
+A non-JSON `401` from a proxy page is an [HTTPError](../reference/rest/http-error.md) with `status: 401` and `retryable: false`. It never looks like a `500`; the parse-fail path keeps `res.status`.
 
 ## Next
 
 - [REST-only use](rest-only.md)
 - [Rate limits](rate-limits.md)
 - [API: HTTPError](../reference/rest/http-error.md)
-- [API: RateLimitError](../reference/rest/rate-limit-error.md)

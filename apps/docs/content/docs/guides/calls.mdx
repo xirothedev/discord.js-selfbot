@@ -3,20 +3,28 @@ title: Calls
 description: Ring a DM or group call, follow CallState events, and handle message requests.
 ---
 
-## Ring a DM
+You get an outgoing ring in a DM or group DM, live call state, and a way to accept or cancel a message request.
+
+## What it assumes
+
+- [Voice and calls](/docs/learn/voice-and-calls): the call state and the DM channel model.
+
+## Steps
+
+### 1. Ring a DM
 
 ```ts
 import { Events } from '@discord-selfbot/core';
 
 const channel = client.channels.cache.get('dm-channel-id');
-if (channel?.type !== 'DM') throw new Error('Not a DM channel.');
+if (!channel || channel.type !== 'DM') throw new Error('Not a DM channel.');
 
 await channel.ring();
 ```
 
-`DMChannel#ring` posts to `/channels/:id/call/ring`. The other user receives a normal Discord call notification.
+[DMChannel](/docs/api/structures/dm-channel) posts to `/channels/:id/call/ring`. The other user receives a normal Discord call notification.
 
-## Ring a group DM
+### 2. Ring a group DM
 
 ```ts
 if (channel.type !== 'GROUP_DM') throw new Error('Not a group DM.');
@@ -24,9 +32,9 @@ if (channel.type !== 'GROUP_DM') throw new Error('Not a group DM.');
 await channel.ring([userA, userB]);
 ```
 
-`GroupDMChannel#ring` accepts an array of recipients. If you pass an empty array or omit the argument, the request rings with `recipients: null`, which asks Discord to use the default set.
+[GroupDMChannel](/docs/api/structures/group-dm-channel) accepts a list of recipients. An empty list or no argument sends `recipients: null`, and Discord uses the default set.
 
-## Follow call state
+### 3. Follow call state
 
 ```ts
 client.on(Events.CALL_CREATE, (call) => {
@@ -42,46 +50,32 @@ client.on(Events.CALL_DELETE, (call) => {
 });
 ```
 
-`CallState` exposes:
+The call state exposes `channelId`, `channel`, `region`, `ringing`, and `setRTCRegion(region)`.
 
-- `channelId` and `channel`
-- `region`
-- `ringing`, a collection of the users being rung
-- `setRTCRegion(region)`
-
-## Message requests
-
-A DM from a stranger can arrive as a message request. Accept or cancel it from the channel:
+### 4. Handle a message request
 
 ```ts
 if (channel.messageRequest) {
-  await channel.acceptMessageRequest();
-}
-
-// Or reject it:
-if (channel.messageRequest) {
-  await channel.cancelMessageRequest();
+  await channel.acceptMessageRequest(); // or channel.cancelMessageRequest()
 }
 ```
 
 `acceptMessageRequest()` sets the consent status and returns the updated channel. `cancelMessageRequest()` deletes the request and returns the channel.
 
-## Sync voice state
-
-DM and group DM channels can broadcast a `DM_UPDATE` voice state:
+### 5. Sync the voice state
 
 ```ts
 channel.sync();
 ```
 
-This is useful after joining or leaving a call when the client cache is stale.
+Use this after joining or leaving a call when the cache is stale. DM and group DM channels broadcast a `DM_UPDATE` voice state.
 
-## Interop with @discordjs/voice
+### 6. Interop with @discordjs/voice
 
-DM and group DM channels expose `voiceAdapterCreator`. The function has the shape expected by `@discordjs/voice` adapters. The fork tests the shape and the payload boundary; it does not bundle `@discordjs/voice`.
+DM and group DM channels expose `voiceAdapterCreator`, shaped like an adapter for `@discordjs/voice`. The fork tests the shape and the payload boundary; it does not bundle `@discordjs/voice`.
 
 ## Next
 
 - [Voice](/docs/guides/voice)
 - [Recording](/docs/guides/recording)
-- [API: DMChannel](/docs/api/structures/dm-channel) and [GroupDMChannel](/docs/api/structures/group-dm-channel)
+- [API: DMChannel](/docs/api/structures/dm-channel)

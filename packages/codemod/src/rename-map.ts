@@ -35,12 +35,12 @@ export interface MarkerRule {
 // Tier 1: user code breaks without the rewrite.
 export const tier1ExportRenames: readonly ExportRename[] = [
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'MessageSelectMenu',
     to: 'StringSelectMenuBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'MessageSelectMenuOption',
     to: 'StringSelectMenuOptionBuilder',
   },
@@ -49,67 +49,67 @@ export const tier1ExportRenames: readonly ExportRename[] = [
 // Modernization tier (skipped with --no-modernize): old names still run.
 export const modernizeExportRenames: readonly ExportRename[] = [
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'MessageActionRow',
     to: 'ActionRowBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'MessageButton',
     to: 'ButtonBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'MessageEmbed',
     to: 'EmbedBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'MessageAttachment',
     to: 'AttachmentBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'Modal',
     to: 'ModalBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'ActionRow',
     to: 'ActionRowBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'Button',
     to: 'ButtonBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'SelectMenu',
     to: 'StringSelectMenuBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'Embed',
     to: 'EmbedBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'Attachment',
     to: 'AttachmentBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'TextInput',
     to: 'TextInputBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'SelectMenuBuilder',
     to: 'StringSelectMenuBuilder',
   },
   {
-    anchor: 'getting-started/migration-v13#3-update-builders',
+    anchor: 'guides/migration-v13#3-update-builders',
     from: 'SelectMenuOptionBuilder',
     to: 'StringSelectMenuOptionBuilder',
   },
@@ -146,7 +146,7 @@ export const markerExports: readonly MarkerRule[] = [
     names: ['StoreChannel'],
   },
   {
-    anchor: 'getting-started/migration-v13#9-known-differences',
+    anchor: 'guides/migration-v13#9-check-the-known-differences',
     id: 'star-export-gap',
     message:
       'not reachable from the package root; import from `discord-api-types/v10`',
@@ -164,7 +164,7 @@ export const markerExports: readonly MarkerRule[] = [
 
 // Tier 1: these v13 call sites break against v14 typings or runtime.
 export const partialsCastRule = {
-  anchor: 'getting-started/migration-v13#5-partials',
+  anchor: 'guides/migration-v13#5-update-partials',
   enumImport: 'Partials',
   typeImport: 'PartialTypes',
 } as const;
@@ -172,7 +172,7 @@ export const partialsCastRule = {
 // Modernization tier.
 export const methodRenames: readonly ExportRename[] = [
   {
-    anchor: 'getting-started/migration-v13#6-new-client-and-message-methods',
+    anchor: 'guides/migration-v13#6-adopt-the-new-client-and-message-methods',
     from: 'fetchPremiumStickerPacks',
     to: 'fetchStickerPacks',
   },
@@ -223,7 +223,7 @@ export const SET_STYLE_METHOD = 'setStyle';
 // Marker-only rules: never rewritten, always annotated.
 export const markerMethods: readonly MarkerRule[] = [
   {
-    anchor: 'getting-started/migration-v13#8-risky-mutations-remain-stubbed',
+    anchor: 'guides/migration-v13#8-leave-the-stubbed-mutations-alone',
     id: 'stubbed-relationship-mutations',
     message:
       'always throws `Risky action, not finished yet.`; remove or redesign',
@@ -235,7 +235,7 @@ export const markerMethods: readonly MarkerRule[] = [
     ],
   },
   {
-    anchor: 'getting-started/migration-v13#8-risky-mutations-remain-stubbed',
+    anchor: 'guides/migration-v13#8-leave-the-stubbed-mutations-alone',
     id: 'mfa-bound-methods',
     message: 'deprecated until an effective MFA implementation exists',
     names: ['bulkBan', 'bulkCreate', 'passLogin'],

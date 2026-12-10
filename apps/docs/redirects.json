@@ -1,0 +1,8 @@
+{
+  "/docs/getting-started": "/docs/quick-start/client",
+  "/docs/getting-started/installation": "/docs/quick-start/client",
+  "/docs/getting-started/first-client": "/docs/quick-start/client",
+  "/docs/getting-started/token-safety": "/docs/learn/what-is-a-selfbot",
+  "/docs/getting-started/agents": "/docs/agents",
+  "/docs/getting-started/migration-v13": "/docs/guides/migration-v13"
+}
