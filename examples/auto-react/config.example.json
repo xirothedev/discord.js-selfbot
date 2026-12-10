@@ -1,0 +1,14 @@
+{
+  "voice": {
+    "enabled": false,
+    "channel_id": "voice-channel-id",
+    "self_deaf": false,
+    "self_mute": true
+  },
+  "auto_react": {
+    "enabled": true,
+    "reactions": {
+      "user-id": ["🔥", "❤️"]
+    }
+  }
+}

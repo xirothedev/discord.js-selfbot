@@ -1,0 +1,25 @@
+{
+  "name": "@discord-selfbot/examples",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Examples ported from real discord.js-selfbot-v13 projects",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "lint": "bun lint",
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check",
+    "stay-in-voice": "bun run stay-in-voice/index.ts",
+    "auto-react": "bun run auto-react/index.ts"
+  },
+  "dependencies": {
+    "@discord-selfbot/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.4.4"
+  }
+}
