@@ -1,6 +1,6 @@
 # Skills and agent adapters
 
-Status: planned. Architecture decided 2026-12-10; nothing built yet.
+Status: shipped 2026-12-10 in `07e9add2`. The decisions are recorded in ADR 0015 and the workflow in `docs/agents/skills.md`.
 
 The package already ships version-matched agent docs (ADR 0005). This plan adds reusable skills and the per-agent packaging around them.
 
@@ -47,7 +47,7 @@ The package already ships version-matched agent docs (ADR 0005). This plan adds 
 | --- | --- | --- | --- |
 | `init` | model | Set up `@discord-selfbot/core` in a project: verify the install, create the first client, add the `AGENTS.md` block. | `quick-start/client`, `learn/the-client` |
 | `migrate-v13` | explicit only | Drive the codemod over a user project, read the upgrade report, resolve migration markers with the user. | `guides/migration-v13` |
-| `troubleshoot` | model | Diagnose login, gateway, rate-limit, and proxy failures from the error. | `guides/errors`, `guides/rate-limits`, `guides/proxies`, `learn/running-a-selfbot` |
+| `troubleshoot` | model | Diagnose login, gateway, rate-limit, and proxy failures from the error. | `guides/errors`, `guides/rate-limits`, `guides/proxies`, `guides/client-events`, `guides/voice`, `learn/running-a-selfbot` |
 
 Each lives at `packages/discord-ts-selfbot/skills/<name>/SKILL.md`. Add `references/` only for a branch that needs it.
 
@@ -104,6 +104,7 @@ The full procedure is written down in `docs/agents/skills.md`.
 | `AGENTS.md` block (generated) | Mention the skills and `npx skills sync` |
 | `apps/docs/content/docs/agents.mdx` | Install story for skills |
 | `docs/agents/skills.md` | Author, eval, adapt, and check a skill |
+| `GLOSSARY.md` | The Skill and Agent adapter terms |
 | `packages/discord-ts-selfbot/README.md` | One paragraph and the install command |
 
 ### Release

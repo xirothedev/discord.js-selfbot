@@ -1,36 +1,102 @@
 [
   {
     "query": "how do I get started with @discord-selfbot/core",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "my selfbot project is empty, set it up so I can log in with my account token",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "can you add the agent instructions for the discord selfbot package to my AGENTS.md",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "I installed the discord selfbot library, write me a first client",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "where do I put my user token so the client picks it up",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "install the bundled skills for this project with npx skills",
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "write a discord bot with slash commands using discord.js",
-    "should_trigger": false
+    "should_trigger": false,
+    "split": "train"
   },
   {
     "query": "how do I create a bot application in the discord developer portal",
-    "should_trigger": false
+    "should_trigger": false,
+    "split": "train"
   },
   {
     "query": "my existing selfbot disconnects after an hour, help me debug it",
-    "should_trigger": false
+    "should_trigger": false,
+    "split": "train"
   },
-  { "query": "explain what a selfbot is", "should_trigger": false },
-  { "query": "set up eslint in this repo", "should_trigger": false }
+  {
+    "query": "explain what a selfbot is",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "set up eslint in this repo",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "how do I install discord.js",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "I'm new to this library, show me the minimal client and how to run it",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "create an AGENTS.md block for @discord-selfbot/core in this repo",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "set up the discord selfbot skills for cursor",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "my package.json already has @discord-selfbot/core, scaffold the login file",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "what is a user token",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "my client throws 401 at login",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "configure a proxy for discord in my project",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "write a webhook server with express",
+    "should_trigger": false,
+    "split": "validation"
+  }
 ]

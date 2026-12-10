@@ -4,6 +4,9 @@
   "private": true,
   "description": "Generate and check agent skills and native adapters",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "package": "bun src/package-skills.ts",
     "adapters": "bun src/adapters.ts",

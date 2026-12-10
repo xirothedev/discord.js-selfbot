@@ -2,6 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, rmSync, symlinkSync } from 'node:fs';
 import path from 'node:path';
 
+import { repoRoot } from './repo';
+
 /**
  * Keep `.claude/skills` pointing at the shared `.agents/skills`.
  * Git on Windows checks a symlink out as a plain file when the user lacks the
@@ -31,6 +33,6 @@ export function repairSkillsLink(repo: string): 'ok' | 'symlink' | 'junction' {
 }
 
 if (import.meta.main) {
-  const repo = path.resolve(import.meta.dir, '../../..');
+  const repo = repoRoot();
   console.log(`.claude/skills: ${repairSkillsLink(repo)}`);
 }

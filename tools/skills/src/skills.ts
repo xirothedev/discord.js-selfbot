@@ -15,6 +15,35 @@ export interface Skill {
 
 export const DESCRIPTION_LIMIT = 1024;
 
+export interface ValidateOptions {
+  /** When set, installed docs references are checked against this tree. */
+  docsRoot?: string;
+}
+
+const DOCS_REF =
+  /node_modules\/@discord-selfbot\/core\/docs\/(?<file>[^\s`)\]]+)/gu;
+
+/** Case-exact existence: macOS filesystems match `Learn` to `learn` otherwise. */
+function existsExact(root: string, relative: string): boolean {
+  let current = root;
+  for (const segment of relative.split('/')) {
+    if (!segment) {
+      continue;
+    }
+    let entries: string[];
+    try {
+      entries = readdirSync(current);
+    } catch {
+      return false;
+    }
+    if (!entries.includes(segment)) {
+      return false;
+    }
+    current = path.join(current, segment);
+  }
+  return existsSync(current);
+}
+
 export function parseFrontmatter(source: string): {
   frontmatter: Record<string, string>;
   body: string;
@@ -81,6 +110,9 @@ function brokenLinks(skill: Skill): string[] {
     if (!target || /^(?:https?:|mailto:|#)/u.test(target)) {
       continue;
     }
+    if (target.startsWith('node_modules/')) {
+      continue;
+    }
     const [file] = target.split('#');
     if (file && !existsSync(path.resolve(skill.dir, file))) {
       broken.push(file);
@@ -89,7 +121,10 @@ function brokenLinks(skill: Skill): string[] {
   return broken;
 }
 
-export function validateSkills(root: string): string[] {
+export function validateSkills(
+  root: string,
+  options: ValidateOptions = {}
+): string[] {
   const errors: string[] = [];
   if (!existsSync(root)) {
     return [`${root}: skills directory not found`];
@@ -120,6 +155,14 @@ export function validateSkills(root: string): string[] {
     }
     for (const target of brokenLinks(skill)) {
       errors.push(`${label}: broken link ${target}`);
+    }
+    if (options.docsRoot) {
+      for (const match of skill.body.matchAll(DOCS_REF)) {
+        const { file } = match.groups ?? {};
+        if (file && !existsExact(options.docsRoot, file)) {
+          errors.push(`${label}: missing docs page ${file}`);
+        }
+      }
     }
   }
   return errors;

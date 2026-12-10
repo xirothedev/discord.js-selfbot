@@ -1,29 +1,11 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
+import { rmSync } from 'node:fs';
 import path from 'node:path';
 
 import { compareTree, readTree } from '../src/tree';
+import { cleanupFixtures, fixture, write } from './helpers';
 
-const roots: string[] = [];
-
-function fixture(): string {
-  const root = mkdtempSync(path.join(os.tmpdir(), 'skills-tree-'));
-  roots.push(root);
-  return root;
-}
-
-function write(root: string, relative: string, content: string): void {
-  const file = path.join(root, relative);
-  mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(file, content);
-}
-
-afterEach(() => {
-  for (const root of roots.splice(0)) {
-    rmSync(root, { force: true, recursive: true });
-  }
-});
+afterEach(cleanupFixtures);
 
 describe('compareTree', () => {
   test('returns no errors for identical trees', () => {

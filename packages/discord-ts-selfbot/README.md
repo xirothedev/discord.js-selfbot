@@ -37,7 +37,7 @@ Read [Token safety](https://xirothedev.github.io/discord.js-selfbot/docs/learn/w
 
 ## For coding agents
 
-The package ships version-matched docs at `docs/llms.txt`. Copy the block from `docs/AGENTS.md` into the project `AGENTS.md`:
+The package ships version-matched docs at `docs/llms.txt`. Copy the block from `docs/agents.md` into the project `AGENTS.md`:
 
 ```md
 <!-- BEGIN:discord-selfbot-core-agent-rules -->

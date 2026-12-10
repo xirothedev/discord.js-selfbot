@@ -76,7 +76,7 @@ export function renderIndex(input: {
   version: string;
   guides: GeneratedGuide[];
   pages: GeneratedPage[];
-  skills?: SkillEntry[];
+  skills: SkillEntry[];
   hasEvents: boolean;
 }): string {
   const { version, guides, pages, skills, hasEvents } = input;
@@ -109,7 +109,7 @@ export function renderIndex(input: {
   );
 
   const startLines = [
-    '- [AGENTS.md block](./AGENTS.md): Copy this block into the project AGENTS.md before coding.',
+    '- [AGENTS.md block](./agents.md): Copy this block into the project AGENTS.md before coding.',
     ...start.map(
       (guide) =>
         `- [${guide.title}](./${guide.target}): ${oneLine(guide.description) || 'Start here.'}`
@@ -128,7 +128,7 @@ export function renderIndex(input: {
       `- [${guide.title}](./${guide.target}): ${oneLine(guide.description) || 'Runnable example.'}`
   );
 
-  const skillLines = (skills ?? []).map(
+  const skillLines = skills.map(
     (skill) =>
       `- [${skill.name}](../skills/${skill.name}/SKILL.md): ${oneLine(skill.description, 1024) || 'Agent skill.'}`
   );
@@ -175,7 +175,7 @@ ${[
 }
 
 export function renderReadme(version: string): string {
-  return `# Agent docs\n\nVersion-matched documentation for \`@discord-selfbot/core@${version}\`.\n\nStart at [\`llms.txt\`](./llms.txt). The \`reference/\` tree is generated from the public typings and the API prose store; the guides and examples are generated from \`apps/docs/content/docs\`. Do not edit this tree by hand.\n\nCopy [\`AGENTS.md\`](./AGENTS.md) into the project \`AGENTS.md\` so coding agents read these docs before they write code.\n`;
+  return `# Agent docs\n\nVersion-matched documentation for \`@discord-selfbot/core@${version}\`.\n\nStart at [\`llms.txt\`](./llms.txt). The \`reference/\` tree is generated from the public typings and the API prose store; the guides and examples are generated from \`apps/docs/content/docs\`. Do not edit this tree by hand.\n\nCopy [\`agents.md\`](./agents.md) into the project \`AGENTS.md\` so coding agents read these docs before they write code.\n`;
 }
 
 export function renderAgentsMd(): string {

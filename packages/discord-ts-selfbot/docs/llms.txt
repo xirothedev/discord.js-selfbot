@@ -4,7 +4,7 @@ Version-matched documentation for coding agents. Read this file first, then open
 
 ## Start here
 
-- [AGENTS.md block](./AGENTS.md): Copy this block into the project AGENTS.md before coding.
+- [AGENTS.md block](./agents.md): Copy this block into the project AGENTS.md before coding.
 - [Introduction](./index.md): A Bun-first, TypeScript selfbot library with a discord.js v14-compatible API.
 - [Quick start: gateway client](./quick-start/client.md): Install @discord-selfbot/core and run your first selfbot client.
 - [Quick start: REST-only](./quick-start/rest.md): Call the Discord HTTP API with a user token and no gateway connection.

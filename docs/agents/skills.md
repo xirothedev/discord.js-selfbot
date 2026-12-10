@@ -34,8 +34,8 @@ bun run skills:check
 
 Follow the loop from [Evaluating skill output quality](https://agentskills.io/skill-creation/evaluating-skills) and [Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions):
 
-- **Triggering** (`evals/queries.json`): about 20 realistic queries, 8-10 that should trigger and 8-10 near-miss negatives. Run each 3 times; a query passes above a 0.5 trigger rate. Keep a 60/40 train/validation split and tune only on train.
-- **Output quality** (`evals/evals.json`): realistic prompt, expected output, input files, and assertions written after the first run. Run each case with the skill and without it, grade each assertion PASS or FAIL with evidence, and aggregate a benchmark. Record tokens and duration per run.
+- **Triggering** (`evals/queries.json`): about 20 realistic queries, 8-10 that should trigger and 8-10 near-miss negatives. Each entry carries a fixed `split` of `train` or `validation` (60/40), and only train guides edits. Run each query 3 times; it passes above a 0.5 trigger rate.
+- **Output quality** (`evals/evals.json`): realistic prompt, expected output, input files (`files`, empty when none; fixtures live under `evals/files/`), and assertions written after the first run. Run each case with the skill and without it, grade each assertion PASS or FAIL with evidence, and aggregate a benchmark. Record tokens and duration per run.
 - Run each case in a clean context (a subagent) and write results outside the repo (or in a gitignored `*-workspace/` directory).
 - Evals need a model, so they run by hand. They never run in CI and never ship in the package.
 
@@ -50,6 +50,6 @@ Every other agent installs the skills with the Skills CLI. Add an agent to the m
 
 ## Checks
 
-- `bun run skills:check`: frontmatter, links, and the generated trees (`skills/`, adapters) match their sources.
+- `bun run skills:check`: frontmatter; relative links; installed docs paths, matched case-exactly against the docs corpus; the generated `skills/` tree; and the adapter invariants (kebab-case plugin name, matching marketplace entry, version, `./` source, valid JSON).
 - `bun test tools/skills`: the generator and checker tests.
 - `bun run docs:agent:check`: the agent docs corpus is current.

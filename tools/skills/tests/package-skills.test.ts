@@ -1,36 +1,11 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
-import os from 'node:os';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { packageSkills } from '../src/package-skills';
+import { cleanupFixtures, fixture, write } from './helpers';
 
-const roots: string[] = [];
-
-function fixture(): string {
-  const root = mkdtempSync(path.join(os.tmpdir(), 'skills-package-'));
-  roots.push(root);
-  return root;
-}
-
-function write(root: string, relative: string, content: string): void {
-  const file = path.join(root, relative);
-  mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(file, content);
-}
-
-afterEach(() => {
-  for (const root of roots.splice(0)) {
-    rmSync(root, { force: true, recursive: true });
-  }
-});
+afterEach(cleanupFixtures);
 
 describe('packageSkills', () => {
   test('copies skill files and leaves evals behind', () => {

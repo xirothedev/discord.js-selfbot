@@ -24,7 +24,7 @@ Read `node_modules/@discord-selfbot/core/docs/quick-start/client.md` and follow 
 
 ## 4. Point agents at the docs
 
-Add the block from `node_modules/@discord-selfbot/core/docs/AGENTS.md` to the project `AGENTS.md`. Install the bundled skills with `npx skills sync`.
+Add the block from `node_modules/@discord-selfbot/core/docs/agents.md` to the project `AGENTS.md`. Install the bundled skills with `npx skills sync`.
 
 ## Done when
 

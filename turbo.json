@@ -33,6 +33,7 @@
         "tools/**",
         "typings/**",
         "docs/**",
+        "skills/**",
         "app/**",
         "components/**",
         "content/**",

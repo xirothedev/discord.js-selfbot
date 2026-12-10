@@ -1,17 +1,9 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { readSkills, validateSkills } from '../src/skills';
-
-const roots: string[] = [];
-
-function fixture(): string {
-  const root = mkdtempSync(path.join(os.tmpdir(), 'skills-check-'));
-  roots.push(root);
-  return root;
-}
+import { cleanupFixtures, fixture } from './helpers';
 
 function writeSkill(
   root: string,
@@ -27,11 +19,7 @@ function writeSkill(
   );
 }
 
-afterEach(() => {
-  for (const root of roots.splice(0)) {
-    rmSync(root, { force: true, recursive: true });
-  }
-});
+afterEach(cleanupFixtures);
 
 const valid =
   'name: alpha\ndescription: Do alpha things. Use when the user asks for alpha.';
@@ -84,6 +72,34 @@ describe('validateSkills', () => {
       '# Guide\n'
     );
     expect(validateSkills(root)).toEqual([]);
+  });
+
+  test('checks installed docs paths when a docs root is given', () => {
+    const root = fixture();
+    writeSkill(
+      root,
+      'alpha',
+      valid,
+      'Read `node_modules/@discord-selfbot/core/docs/learn/page.md` and [x](node_modules/@discord-selfbot/core/docs/learn/missing.md).'
+    );
+    const docs = path.join(root, 'alpha', 'docs');
+    mkdirSync(path.join(docs, 'learn'), { recursive: true });
+    writeFileSync(path.join(docs, 'learn/page.md'), '# Page\n');
+
+    expect(validateSkills(root)).toEqual([]);
+    const errors = validateSkills(root, { docsRoot: docs }).join('\n');
+    expect(errors).toContain('learn/missing.md');
+    expect(errors).not.toContain('learn/page.md');
+
+    writeSkill(
+      root,
+      'alpha',
+      valid,
+      'Read `node_modules/@discord-selfbot/core/docs/Learn/page.md`.'
+    );
+    expect(validateSkills(root, { docsRoot: docs }).join('\n')).toContain(
+      'Learn/page.md'
+    );
   });
 });
 

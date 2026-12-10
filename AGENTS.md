@@ -51,6 +51,8 @@ Skills are the action layer: shipped skills live in `packages/discord-ts-selfbot
 - `bun run docs:agent` — regenerate the agent docs corpus
 - `bun run docs:agent:check` — check the committed agent docs corpus
 - `bun run docs:snippets` — type-check the full example snippets
+- `bun run skills:package` / `skills:adapters` / `skills:check` — regenerate and check the agent skills
+- `bun run dev:links` — repair the `.claude/skills` symlink
 - `bun run lint:boundaries` — deep-module boundary check
 - `bun run bench` — Node API vs Bun API benchmarks; see `tools/bench/README.md`
 - `bun run codemod` — run the v13→v14 codemod CLI; see `docs/agents/upgrade-user-project.md`

@@ -1,33 +1,102 @@
 [
   {
     "query": "my selfbot gets 401 unauthorized when logging in",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "the discord client keeps reconnecting and never becomes ready",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "all my REST calls return 429, how do I tune the rate limiter",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "my socks5 proxy is not working with this library",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "voice join fails silently in @discord-selfbot/core",
-    "should_trigger": true
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "the gateway closes with code 4004 right after login",
+    "should_trigger": true,
+    "split": "train"
   },
   {
     "query": "how do rate limits work on the discord API",
-    "should_trigger": false
+    "should_trigger": false,
+    "split": "train"
   },
   {
     "query": "write a function that retries a fetch on 500",
-    "should_trigger": false
+    "should_trigger": false,
+    "split": "train"
   },
-  { "query": "configure a proxy for curl", "should_trigger": false },
-  { "query": "why is my discord bot offline", "should_trigger": false },
-  { "query": "set up a new selfbot project", "should_trigger": false }
+  {
+    "query": "configure a proxy for curl",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "why is my discord bot offline",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "set up a new selfbot project",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "install the discord selfbot package",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "REST requests time out after 30 seconds",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "my token works in the browser but the client says invalid token",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "the client logs in but messages never arrive",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "audio playback is silent after joining voice",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "how do I create a webhook",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "my express server returns 500, help me debug",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "how do I change my discord status",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "what runtime does this library need",
+    "should_trigger": false,
+    "split": "validation"
+  }
 ]

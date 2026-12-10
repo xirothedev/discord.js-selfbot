@@ -1,6 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { repoRoot } from './repo';
 import { readTree } from './tree';
 
 /** Directories that never leave the source tree. */
@@ -33,7 +34,7 @@ export function packageSkills(source: string, target: string): string[] {
 }
 
 if (import.meta.main) {
-  const repo = path.resolve(import.meta.dir, '../../..');
+  const repo = repoRoot();
   const files = packageSkills(
     path.join(repo, 'packages/discord-ts-selfbot/skills'),
     path.join(repo, 'skills')

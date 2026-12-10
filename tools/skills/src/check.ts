@@ -1,8 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { renderAdapters } from './adapters';
+import { renderAdapters, validateAdapters } from './adapters';
 import { skillFiles } from './package-skills';
+import { repoRoot } from './repo';
 import { validateSkills } from './skills';
 import { compareTree, readTree } from './tree';
 
@@ -12,7 +13,9 @@ export function checkRepository(repo: string): string[] {
   const packageSkills = path.join(packageRoot, 'skills');
 
   const errors = [
-    ...validateSkills(packageSkills),
+    ...validateSkills(packageSkills, {
+      docsRoot: path.join(packageRoot, 'docs'),
+    }),
     ...validateSkills(path.join(repo, '.agents/skills')),
     ...compareTree(
       skillFiles(packageSkills),
@@ -24,21 +27,27 @@ export function checkRepository(repo: string): string[] {
   const { version } = JSON.parse(
     readFileSync(path.join(packageRoot, 'package.json'), 'utf-8')
   ) as { version: string };
+  const committed: Record<string, string> = {};
   for (const [relative, content] of Object.entries(
     renderAdapters({ version })
   )) {
     const file = path.join(repo, relative);
     if (!existsSync(file)) {
       errors.push(`adapters: missing ${relative}`);
-    } else if (readFileSync(file, 'utf-8') !== content) {
+      continue;
+    }
+    const actual = readFileSync(file, 'utf-8');
+    committed[relative] = actual;
+    if (actual !== content) {
       errors.push(`adapters: stale ${relative}`);
     }
   }
+  errors.push(...validateAdapters(committed));
   return errors;
 }
 
 if (import.meta.main) {
-  const repo = path.resolve(import.meta.dir, '../../..');
+  const repo = repoRoot();
   const errors = checkRepository(repo);
   if (errors.length) {
     console.error(errors.join('\n'));
