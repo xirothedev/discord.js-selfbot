@@ -5,9 +5,13 @@ import react from 'ultracite/oxlint/react';
 
 // Bun's linter has no jsdoc plugin. Drop those rules so every run is clean.
 const plugins = (core.plugins ?? []).filter((name) => name !== 'jsdoc');
+// Rules the bundled linter does not implement yet. Drop them until it does.
+const unsupportedRules = new Set([
+  'typescript/no-unsafe-class-instance-assignment',
+]);
 const rules = Object.fromEntries(
   Object.entries(core.rules ?? {}).filter(
-    ([name]) => !name.startsWith('jsdoc/')
+    ([name]) => !name.startsWith('jsdoc/') && !unsupportedRules.has(name)
   )
 );
 

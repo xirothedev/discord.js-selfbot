@@ -1,7 +1,9 @@
 import { ComponentType } from 'discord-api-types/v10';
 import type {
   APIActionRowComponent,
+  APIButtonComponent,
   APIComponentInMessageActionRow,
+  APISelectMenuComponent,
 } from 'discord-api-types/v10';
 import BaseMessageComponent, {
   isComponentDataSource,
@@ -104,7 +106,9 @@ class MessageActionRow extends BaseMessageComponent {
       components: this.components
         .map((component) => component.toJSON())
         .filter(
-          (component): component is APIComponentInMessageActionRow =>
+          (
+            component
+          ): component is APIButtonComponent | APISelectMenuComponent =>
             component.type !== ComponentType.TextInput
         ),
       type: ComponentType.ActionRow,

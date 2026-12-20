@@ -51,7 +51,7 @@ class StageInstance extends Base implements StageInstanceEntity {
     }
 
     if (data.privacy_level !== undefined) {
-      this.privacyLevel = PrivacyLevels[data.privacy_level];
+      this.privacyLevel = PrivacyLevels[data.privacy_level] ?? undefined;
     }
 
     if (data.discoverable_disabled === undefined) {
@@ -61,7 +61,7 @@ class StageInstance extends Base implements StageInstanceEntity {
     }
 
     if (data.guild_scheduled_event_id !== undefined) {
-      this.guildScheduledEventId = data.guild_scheduled_event_id;
+      this.guildScheduledEventId = data.guild_scheduled_event_id ?? undefined;
     }
 
     if (data.invite_code === undefined) {
