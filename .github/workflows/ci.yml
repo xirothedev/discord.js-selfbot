@@ -76,6 +76,7 @@ jobs:
       (needs.changes.outputs.library == 'true' || needs.changes.outputs.docs == 'true')
     uses: ./.github/workflows/_ci-reusable.yml
     with:
+      affected: true
       run_check: ${{ needs.changes.outputs.library == 'true' || needs.changes.outputs.docs == 'true' }}
       run_lint: ${{ needs.changes.outputs.library == 'true' || needs.changes.outputs.docs == 'true' }}
       run_test: ${{ needs.changes.outputs.library == 'true' }}

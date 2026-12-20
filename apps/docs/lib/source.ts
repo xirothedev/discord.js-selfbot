@@ -8,6 +8,8 @@ import { docsRoute } from './shared';
 const docs = defineDocs({
   dir: 'content/docs',
   docs: {
+    // Load pages eagerly: the site reads `toc` from page data during render.
+    async: false,
     postprocess: {
       includeProcessedMarkdown: true,
     },

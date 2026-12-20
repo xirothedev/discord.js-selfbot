@@ -4927,6 +4927,8 @@
 /docs/api/utilities/limited-collection#flatmap
 /docs/api/utilities/limited-collection#foreach
 /docs/api/utilities/limited-collection#get
+/docs/api/utilities/limited-collection#getorinsert
+/docs/api/utilities/limited-collection#getorinsertcomputed
 /docs/api/utilities/limited-collection#groupby
 /docs/api/utilities/limited-collection#has
 /docs/api/utilities/limited-collection#hasall

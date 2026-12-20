@@ -1,47 +1,32 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "ui": "stream",
+  "envMode": "strict",
+  "globalEnv": ["CI", "NODE_ENV"],
   "globalDependencies": [
     "bunfig.toml",
     "tsconfig.json",
     "oxlint.config.ts",
-    ".oxfmtrc.json",
-    "bun.lock"
+    ".oxfmtrc.json"
   ],
+  "futureFlags": {
+    "errorsOnlyShowHash": true,
+    "githubActionsRemoteBaseRefFallback": true,
+    "pruneIncludesGlobalFiles": true,
+    "affectedUsingTaskInputs": true,
+    "watchUsingTaskInputs": true,
+    "filterUsingTasks": true
+  },
   "tasks": {
     "build": {
-      "inputs": [
-        "src/**",
-        "tools/**",
-        "typings/**",
-        "app/**",
-        "components/**",
-        "content/**",
-        "lib/**",
-        "scripts/**",
-        "next.config.*",
-        "postcss.config.*",
-        "tsconfig.json",
-        "package.json"
-      ],
-      "outputs": ["dist/**", "out/**"],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md"],
+      "outputs": ["dist/**", "out/**", "*.tsbuildinfo"],
       "outputLogs": "errors-only"
     },
     "check": {
       "inputs": [
-        "src/**",
-        "tools/**",
-        "typings/**",
-        "docs/**",
-        "skills/**",
-        "app/**",
-        "components/**",
-        "content/**",
-        "lib/**",
-        "scripts/**",
-        "next.config.*",
-        "tsconfig.json",
-        "package.json",
+        "$TURBO_DEFAULT$",
+        "!README.md",
         "$TURBO_ROOT$/apps/docs/scripts/agent/**",
         "$TURBO_ROOT$/apps/docs/scripts/api/**",
         "$TURBO_ROOT$/apps/docs/content/docs/**",
@@ -55,61 +40,24 @@
       "outputLogs": "errors-only"
     },
     "lint": {
-      "inputs": [
-        "src/**",
-        "tools/**",
-        "typings/**",
-        "app/**",
-        "components/**",
-        "lib/**",
-        "scripts/**",
-        "package.json"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md"],
       "outputs": [],
       "outputLogs": "errors-only"
     },
     "fmt": {
-      "inputs": [
-        "src/**",
-        "tools/**",
-        "typings/**",
-        "app/**",
-        "components/**",
-        "lib/**",
-        "scripts/**",
-        "next.config.*",
-        "postcss.config.*",
-        "package.json",
-        "tsconfig.json"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md"],
       "outputs": [],
       "outputLogs": "errors-only"
     },
     "fmt:check": {
-      "inputs": [
-        "src/**",
-        "tools/**",
-        "typings/**",
-        "app/**",
-        "components/**",
-        "lib/**",
-        "scripts/**",
-        "next.config.*",
-        "postcss.config.*",
-        "package.json",
-        "tsconfig.json"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md"],
       "outputs": [],
       "outputLogs": "errors-only"
     },
     "test": {
       "inputs": [
-        "src/**",
-        "tools/**",
-        "typings/**",
-        "tests/**",
-        "scripts/**",
-        "package.json",
+        "$TURBO_DEFAULT$",
+        "!README.md",
         "$TURBO_ROOT$/packages/test-harness/src/**"
       ],
       "outputs": ["coverage/**"],
@@ -117,12 +65,12 @@
     },
     "api": {
       "inputs": [
-        "scripts/**",
+        "$TURBO_DEFAULT$",
+        "!README.md",
         "$TURBO_ROOT$/packages/discord-ts-selfbot/src/**",
         "$TURBO_ROOT$/packages/discord-ts-selfbot/typings/**",
         "$TURBO_ROOT$/packages/discord-ts-selfbot/package.json",
-        "$TURBO_ROOT$/packages/discord-ts-selfbot/tsconfig.json",
-        "package.json"
+        "$TURBO_ROOT$/packages/discord-ts-selfbot/tsconfig.json"
       ],
       "outputs": ["content/docs/api/**"],
       "outputLogs": "errors-only"
@@ -130,14 +78,8 @@
     "docs": {
       "dependsOn": ["api"],
       "inputs": [
-        "app/**",
-        "components/**",
-        "content/**",
-        "lib/**",
-        "next.config.*",
-        "postcss.config.*",
-        "tsconfig.json",
-        "package.json",
+        "$TURBO_DEFAULT$",
+        "!README.md",
         "$TURBO_ROOT$/packages/discord-ts-selfbot/src/**",
         "$TURBO_ROOT$/packages/discord-ts-selfbot/typings/**"
       ],
@@ -145,9 +87,13 @@
       "outputLogs": "errors-only"
     },
     "lint:boundaries": {
-      "inputs": ["src/packages/**", ".dependency-cruiser.cjs"],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md"],
       "outputs": [],
       "outputLogs": "errors-only"
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
     }
   }
 }

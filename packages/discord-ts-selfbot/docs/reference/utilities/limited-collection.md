@@ -83,6 +83,8 @@ at(index: number): V | undefined
 
 ### `clear`
 
+Removes all elements from the Map.
+
 ```ts
 
 clear(): void
@@ -897,6 +899,38 @@ get(key: K): V | undefined
 - `key: K`
 
 **Returns:** `V | undefined`
+
+### `getOrInsert`
+
+Returns a specified element from the Map object.
+If no element is associated with the specified key, a new element with the value `defaultValue` will be inserted into the Map and returned.
+
+```ts
+
+getOrInsert(key: K, defaultValue: V): V
+
+```
+
+- `key: K`
+- `defaultValue: V`
+
+**Returns:** `V`
+
+### `getOrInsertComputed`
+
+Returns a specified element from the Map object.
+If no element is associated with the specified key, the result of passing the specified key to the `callback` function will be inserted into the Map and returned.
+
+```ts
+
+getOrInsertComputed(key: K, callback: unknown): V
+
+```
+
+- `key: K`
+- `callback: unknown`
+
+**Returns:** `V`
 
 ### `groupBy`
 

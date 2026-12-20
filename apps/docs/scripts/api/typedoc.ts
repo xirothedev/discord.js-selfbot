@@ -23,13 +23,13 @@ export function runTypeDoc(options: RunTypeDocOptions): Project {
     JSON.stringify(
       {
         compilerOptions: {
-          module: 'CommonJS',
-          moduleResolution: 'node',
+          module: 'ESNext',
+          moduleResolution: 'Bundler',
           noEmit: true,
           types: ['node'],
         },
         extends: '../../../tsconfig.json',
-        include: ['../../../typings/**/*.ts'],
+        include: ['../../../typings/*.d.ts'],
       },
       null,
       2

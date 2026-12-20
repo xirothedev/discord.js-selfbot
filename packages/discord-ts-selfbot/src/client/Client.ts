@@ -2,7 +2,7 @@ import process from 'node:process';
 import { setInterval } from 'node:timers';
 import { sleep } from '../util/sleep';
 import { Collection } from '@discordjs/collection';
-import { authenticator } from 'otplib';
+import { generateSync } from 'otplib';
 import BaseClient from './BaseClient';
 import ActionsManager from './actions/ActionsManager';
 import ClientVoiceManager from './voice/ClientVoiceManager';
@@ -347,7 +347,7 @@ class Client extends BaseClient {
   declare user: ClientUser | null;
   declare application: Application | null;
   declare readyAt: Date | null;
-  declare authenticator: typeof authenticator;
+  declare authenticator: { generate: (secret: string) => string };
   declare sweepMessageInterval: NodeJS.Timeout | null;
   declare code: string | null;
 
@@ -412,11 +412,8 @@ class Client extends BaseClient {
 
     this.readyAt = null;
 
-    this.authenticator = authenticator;
-
-    this.authenticator.options = {
-      digits: 6,
-      step: 30,
+    this.authenticator = {
+      generate: (secret) => generateSync({ secret, digits: 6, period: 30 }),
     };
 
     if (this.options.messageSweepInterval > 0) {

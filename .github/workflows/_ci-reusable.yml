@@ -11,6 +11,10 @@ on:
         description: Bypass Turbo cache for full candidate verification
         type: boolean
         default: false
+      affected:
+        description: Restrict Turbo tasks to packages affected by the change (needs full git history)
+        type: boolean
+        default: false
       run_check:
         description: Run type check
         type: boolean
@@ -51,6 +55,8 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.checkout_ref || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Setup Bun
@@ -58,13 +64,31 @@ jobs:
         with:
           bun-version-file: package.json
 
+      # No remote cache secrets in this repository, so keep Bun's download
+      # cache and Turbo's local cache between runs instead.
+      - name: Cache Bun install
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Cache Turbo
+        uses: actions/cache@v6.1.0
+        with:
+          path: .turbo/cache
+          key: ${{ runner.os }}-turbo-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
       - name: Type check
         env:
           TURBO_UI: '0'
-        run: bun run check
+        run: bunx turbo run check ${{ inputs.affected && '--affected' || '' }} --continue=dependencies-successful --summarize --log-order=grouped
 
   lint:
     name: Lint
@@ -76,12 +100,22 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.checkout_ref || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version-file: package.json
+
+      - name: Cache Bun install
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -119,6 +153,8 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.checkout_ref || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Setup Bun
@@ -126,13 +162,29 @@ jobs:
         with:
           bun-version-file: package.json
 
+      - name: Cache Bun install
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Cache Turbo
+        uses: actions/cache@v6.1.0
+        with:
+          path: .turbo/cache
+          key: ${{ runner.os }}-turbo-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
       - name: Tests
         env:
           TURBO_UI: '0'
-        run: bunx turbo run test -- --parallel=2 --max-concurrency=4
+        run: bunx turbo run test ${{ inputs.affected && '--affected' || '' }} --continue=dependencies-successful --summarize --log-order=grouped -- --parallel=2 --max-concurrency=4
 
   build-docs:
     name: Build docs
@@ -144,6 +196,8 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.checkout_ref || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Setup Bun
@@ -151,13 +205,29 @@ jobs:
         with:
           bun-version-file: package.json
 
+      - name: Cache Bun install
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Cache Turbo
+        uses: actions/cache@v6.1.0
+        with:
+          path: .turbo/cache
+          key: ${{ runner.os }}-turbo-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
       - name: Build docs
         env:
           TURBO_UI: '0'
-        run: bun run docs
+        run: bunx turbo run docs ${{ inputs.affected && '--affected' || '' }} --continue=dependencies-successful --summarize --log-order=grouped
 
   node-dist:
     name: Node dist smoke
@@ -169,12 +239,30 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.checkout_ref || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version-file: package.json
+
+      - name: Cache Bun install
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Cache Turbo
+        uses: actions/cache@v6.1.0
+        with:
+          path: .turbo/cache
+          key: ${{ runner.os }}-turbo-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -187,10 +275,11 @@ jobs:
           node-version: '22'
           package-manager-cache: false
 
+      # The smoke needs the dist output, so this build always runs in full.
       - name: Build
         env:
           TURBO_UI: '0'
-        run: bun run build
+        run: bunx turbo run build --continue=dependencies-successful --summarize --log-order=grouped
 
       - name: Smoke Node entries
         run: bun run --cwd packages/discord-ts-selfbot test:node

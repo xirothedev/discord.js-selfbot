@@ -13,7 +13,7 @@ export const TARGET_VERSION = '^14.0.0';
 // projects pinned to the version the library itself depends on.
 export const DISCORD_API_TYPES = {
   name: 'discord-api-types',
-  version: '^0.38.15',
+  version: '^0.38.64',
 } as const;
 
 export interface ExportRename {

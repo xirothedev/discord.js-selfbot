@@ -5,11 +5,10 @@ import Options from '../util/Options';
 import type { ResolvedClientOptions } from '../util/Options';
 import Util from '../util/Util';
 import type { ClientOptions } from '../../typings';
-import type { authenticator } from 'otplib';
 
 class BaseClient extends EventEmitter {
   declare options: ResolvedClientOptions;
-  declare authenticator: typeof authenticator;
+  declare authenticator: { generate: (secret: string) => string };
   declare rest: RESTManager;
 
   constructor(options: ClientOptions = {}) {

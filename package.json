@@ -43,14 +43,18 @@
     "changeset:publish": "changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "lint-staged": "^15.2.0",
-    "oxlint": "1.90.0",
-    "turbo": "^2.11.10",
-    "ultracite": "8.1.1"
+    "@changesets/cli": "^3.2.0",
+    "lint-staged": "^17.7.0",
+    "oxlint": "1.98.0",
+    "turbo": "^2.11.17",
+    "ultracite": "8.4.0"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs}": "bun lint --no-script --fix"
   },
-  "packageManager": "bun@1.4.4"
+  "engines": {
+    "bun": ">=1.5.0",
+    "node": ">=22"
+  },
+  "packageManager": "bun@1.5.0"
 }

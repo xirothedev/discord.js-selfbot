@@ -85,13 +85,14 @@ function main(): void {
   try {
     const config = {
       compilerOptions: {
-        baseUrl: packageDir,
         esModuleInterop: true,
         module: 'ESNext',
         moduleResolution: 'bundler',
         noEmit: true,
         paths: {
-          '@discord-selfbot/core': ['typings/index.d.ts'],
+          '@discord-selfbot/core': [
+            path.join(packageDir, 'typings/index.d.ts'),
+          ],
         },
         skipLibCheck: true,
         strict: true,
