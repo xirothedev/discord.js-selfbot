@@ -122,7 +122,6 @@ jobs:
     if: needs.issues.outputs.issues != '' && needs.issues.outputs.issues != '[]'
     strategy:
       fail-fast: false
-      max-parallel: 3
       matrix:
         issue: ${{ fromJSON(needs.issues.outputs.issues) }}
     permissions:
