@@ -17,6 +17,7 @@ concurrency:
   group: codeql-${{ github.ref }}
   cancel-in-progress: true
 
+
 jobs:
   analyze:
     name: Analyze (JavaScript/TypeScript)
