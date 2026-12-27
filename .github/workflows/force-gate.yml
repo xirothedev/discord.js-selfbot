@@ -12,7 +12,6 @@ concurrency:
   group: force-gate
   cancel-in-progress: false
 
-
 jobs:
   force-gate:
     name: Uncached lint + check

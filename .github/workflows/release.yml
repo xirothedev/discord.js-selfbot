@@ -15,7 +15,6 @@ concurrency:
   group: release
   cancel-in-progress: false
 
-
 jobs:
   ci:
     name: Checks

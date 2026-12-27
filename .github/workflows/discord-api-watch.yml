@@ -20,7 +20,6 @@ on:
 
 permissions: {}
 
-
 concurrency:
   group: discord-api-watch-${{ inputs.issue || 'scan' }}
   cancel-in-progress: false

@@ -13,7 +13,6 @@ on:
 
 permissions: {}
 
-
 concurrency:
   group: discord-api-watch-issue-${{ inputs.issue }}
   cancel-in-progress: false
